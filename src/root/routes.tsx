@@ -1,0 +1,44 @@
+import UserSecurity from '../auth/UserSecurity'
+import NewCityPage from '../cities/NewCity'
+import Cities from '../cities/Cities'
+import NewRestaurantPage from '../restaurants/RestaurantNew'
+import Restaurants from '../restaurants/Restaurants'
+
+export const HOME = '/'
+export const UTIL = '/util'
+export const USER_SECURITY = '/user/security'
+
+export const CITIES = '/cities'
+export const CITIES_NEW = '/cities/new'
+export const CITY = (id: string) => `/cities/${id}`
+
+export const RESTAURANTS = '/restaurants'
+export const RESTAURANTS_NEW = '/restaurants/new'
+export const RESTAURANT = (id: string) => `/restaurants/${id}`
+
+export const routes = [
+  {
+    path: HOME,
+    component: () => <Restaurants />,
+  },
+  {
+    path: USER_SECURITY,
+    component: () => <UserSecurity />,
+  },
+  {
+    path: CITIES_NEW,
+    component: () => <NewCityPage />,
+  },
+  {
+    path: CITIES,
+    component: () => <Cities />,
+  },
+  {
+    path: RESTAURANTS_NEW,
+    component: () => <NewRestaurantPage />,
+  },
+  {
+    path: RESTAURANTS,
+    component: () => <Restaurants />,
+  },
+]
