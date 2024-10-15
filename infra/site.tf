@@ -1,8 +1,16 @@
 resource "aws_s3_bucket" "site" {
   bucket = local.site_domain
   acl    = "private"
+  website {
+    index_document = "index.html"
+    error_document = "error.html"
+  }
+}
 
-  policy = <<EOF
+resource "aws_s3_bucket_policy" "site" {
+  bucket     = aws_s3_bucket.site.id
+  depends_on = [aws_s3_bucket_public_access_block.site]
+  policy     = <<EOF
 {
       "Id": "bucket_policy_site",
       "Version": "2012-10-17",
@@ -19,12 +27,36 @@ resource "aws_s3_bucket" "site" {
       ]
     }
 EOF
+}
+
+# data "aws_iam_policy_document" "site" {
+#   statement {
+#     principals {
+#       type        = "AWS"
+#       identifiers = ["123456789012"]
+#     }
+
+#     actions = [
+#       "s3:GetObject",
+#       "s3:ListBucket",
+#     ]
+
+#     resources = [
+#       aws_s3_bucket.example.arn,
+#       "${aws_s3_bucket.example.arn}/*",
+#     ]
+#   }
+# }
 
 
-  website {
-    index_document = "index.html"
-    error_document = "error.html"
-  }
+
+resource "aws_s3_bucket_public_access_block" "site" {
+  bucket = aws_s3_bucket.site.id
+
+  block_public_acls       = true
+  block_public_policy     = false
+  ignore_public_acls      = true
+  restrict_public_buckets = true
 }
 
 resource "aws_cloudfront_distribution" "site" {
