@@ -1,7 +1,7 @@
 import { For, JSX, Show } from 'solid-js'
 import { useStores } from '../db/store'
 import { A } from '@solidjs/router'
-import { H1, buttonStyle, PageLoader, LabelItem } from '../components'
+import { H1, buttonStyle, PageLoader, LabelItem, H2 } from '../components'
 import { RESTAURANT, RESTAURANTS_NEW } from '../root/routes'
 
 export default function Restaurants(): JSX.Element {
@@ -24,11 +24,10 @@ export default function Restaurants(): JSX.Element {
               {(r) => {
                 return (
                   <A
-                    href={RESTAURANT(r.id)}
+                    href={RESTAURANT(r.name)}
                     class="flex-auto flex flex-col items-center block max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-md hover:bg-gray-100"
                   >
-                    <LabelItem label="Name" text={r.name} />
-                    <LabelItem label="City" text={r.cityId} />
+                    <H2>{r.name}</H2>
                   </A>
                 )
               }}

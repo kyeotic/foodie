@@ -23,7 +23,7 @@ export default function NewRestaurantPage(): JSX.Element {
 
   const form = createFormGroup({
     name: createFormControl('', { validators }),
-    cityId: createFormControl<SelectOption>(availableCities()[0] ?? '', {
+    cityId: createFormControl<SelectOption>(availableCities()[0] ?? null, {
       validators,
     }),
   })
@@ -35,7 +35,7 @@ export default function NewRestaurantPage(): JSX.Element {
 
     const r = init({ name, cityId })
 
-    console.log('creating', r, form.controls.cityId.value)
+    // console.log('creating', r, form.controls.cityId.value)
 
     await store.create(r)
 
@@ -45,12 +45,9 @@ export default function NewRestaurantPage(): JSX.Element {
   return (
     <div class="p-8">
       <H1>New City</H1>
-
       <form onsubmit={submit}>
         <TextInput label="Name" control={form.controls.name} />
-
         <Select control={form.controls.cityId} options={availableCities()} />
-
         <Button type="submit" primary class="mt-2">
           Create
         </Button>

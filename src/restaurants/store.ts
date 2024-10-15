@@ -55,6 +55,14 @@ export class RestaurantStore {
     return this.store.restaurants.get(restaurantId) ?? null
   }
 
+  getByName(name: string): Restaurant | null {
+    return (
+      this.restaurants.find(
+        (r) => r.name.toLocaleLowerCase() === name.toLocaleLowerCase(),
+      ) ?? null
+    )
+  }
+
   async create(restaurant: Restaurant): Promise<Restaurant> {
     const dbRestaurant = await this.db.create(restaurant)
     this.store.restaurants.set(dbRestaurant.id, dbRestaurant)
@@ -67,7 +75,7 @@ export class RestaurantStore {
       throw Error('restaurant not found, cannot update')
     }
 
-    withRollback(
+    await withRollback(
       async () => {
         this.store.restaurants.set(restaurant.id, restaurant)
         await this.db.update(restaurant)
@@ -84,7 +92,7 @@ export class RestaurantStore {
       throw Error('restaurant not found, cannot update')
     }
 
-    withRollback(
+    await withRollback(
       async () => {
         this.store.restaurants.delete(restaurantId)
         await this.db.delete(restaurantId)
