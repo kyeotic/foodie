@@ -4,6 +4,7 @@ import Cities from '../cities/Cities'
 import NewRestaurantPage from '../restaurants/RestaurantNew'
 import Restaurants from '../restaurants/Restaurants'
 import RestaurantEditPage from '../restaurants/RestaurantEdit'
+import Tags from '../tags/Tags'
 
 export const HOME = '/'
 export const UTIL = '/util'
@@ -15,8 +16,9 @@ export const CITY = (id: string) => `/cities/${id}`
 
 export const RESTAURANTS = '/restaurants'
 export const RESTAURANTS_NEW = '/restaurants/new'
-export const RESTAURANT = (id: string) =>
-  `/restaurants/${(id ?? '').toLowerCase()}`
+export const RESTAURANT = (id: string) => `/restaurants/${id ?? ''}`
+
+export const TAGS = '/tags'
 
 export const routes = [
   {
@@ -46,5 +48,9 @@ export const routes = [
   {
     path: RESTAURANT(':id'),
     component: () => <RestaurantEditPage />,
+  },
+  {
+    path: TAGS,
+    component: () => <Tags />,
   },
 ]

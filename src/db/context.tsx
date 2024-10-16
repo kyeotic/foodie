@@ -2,10 +2,12 @@ import { createContext, useContext, type ParentProps, type JSX } from 'solid-js'
 import { CityDb } from '../cities/db'
 import { useAuth, useSupabase } from '../auth/SupabaseProvider'
 import { RestaurantDb } from '../restaurants/db'
+import { TagDb } from '../tags/db'
 
 export interface Db {
   cities: CityDb
   restaurants: RestaurantDb
+  tags: TagDb
 }
 
 export const DbContext = createContext<Db>()
@@ -24,6 +26,7 @@ export function DbProvider(props: ParentProps): JSX.Element {
   const db = {
     cities: new CityDb(supabase, auth),
     restaurants: new RestaurantDb(supabase, auth),
+    tags: new TagDb(supabase, auth),
   } as Db
 
   return <DbContext.Provider value={db}>{props.children}</DbContext.Provider>

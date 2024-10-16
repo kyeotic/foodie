@@ -27,6 +27,7 @@
     "@solid-primitives/map": "^0.4.13",
     "@solidjs/router": "^0.8.2",
     "@supabase/supabase-js": "^2.2.3",
+    "@thednp/solid-color-picker": "^0.0.12",
     "@thisbeyond/solid-select": "^0.15.0",
     "classnames": "^2.3.2",
     "copy-to-clipboard": "^3.3.3",

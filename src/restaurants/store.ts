@@ -1,9 +1,14 @@
-import { createStore, Store, type SetStoreFunction } from 'solid-js/store'
+import {
+  createStore,
+  Store,
+  unwrap,
+  type SetStoreFunction,
+} from 'solid-js/store'
 
 import { ReactiveMap } from '@solid-primitives/map'
 import { RestaurantDb } from './db'
 import { Restaurant } from './restaurant'
-import { batch } from 'solid-js'
+import { batch, untrack } from 'solid-js'
 import { withRollback } from '../db/store'
 
 interface RestaurantSignalStore {
@@ -82,6 +87,28 @@ export class RestaurantStore {
       },
       async () => {
         this.store.restaurants.set(restaurant.id, current)
+      },
+    )
+  }
+
+  updateSync(restaurant: Restaurant, onRollback?: () => void): void {
+    const current = untrack(() =>
+      unwrap(this.store.restaurants.get(restaurant.id)),
+    )
+    if (!current) {
+      throw Error('restaurant not found, cannot update')
+    }
+
+    this.store.restaurants.set(restaurant.id, restaurant)
+
+    withRollback(
+      async () => {
+        this.store.restaurants.set(restaurant.id, restaurant)
+        await this.db.update(restaurant)
+      },
+      async () => {
+        this.store.restaurants.set(restaurant.id, current)
+        onRollback?.()
       },
     )
   }

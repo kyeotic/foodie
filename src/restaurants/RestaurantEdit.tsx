@@ -17,6 +17,7 @@ import { RESTAURANT } from '../root/routes'
 import { nonEmpty } from '../components/Forms/validators'
 import { formNoop, TextInput } from '../components/Forms'
 import Select from '../components/Forms/Select'
+import { unwrap } from 'solid-js/store'
 
 export default function RestaurantEditPage(): JSX.Element {
   const navigate = useNavigate()
@@ -64,16 +65,26 @@ export function RestaurantEdit(props: { restaurant: Restaurant }): JSX.Element {
     const touched = form.controls.name.isTouched
     // skip update if
     if (!form.isValid || !touched || name === props.restaurant.name) return
+    const oldName = unwrap(props.restaurant.name)
+
+    batch(() => {
+      store.updateSync({ ...props.restaurant, name }, () => {
+        form.controls.name.setValue(oldName)
+        navigate(RESTAURANT(oldName))
+      })
+      form.controls.name.markTouched(false)
+      navigate(RESTAURANT(name), { replace: true })
+    })
 
     // TODO - this causes a flash-404 while the update resolves async
     //        find a way to stop the error from showing while this loads
-    store
-      .update({ ...props.restaurant, name })
-      .then(() => {
-        form.controls.name.markTouched(false)
-        navigate(RESTAURANT(name), { replace: true })
-      })
-      .catch((e) => console.error(`Restaurant name update fail`, e))
+    // store
+    //   .update({ ...props.restaurant, name })
+    //   .then(() => {
+    //     form.controls.name.markTouched(false)
+    //     navigate(RESTAURANT(name), { replace: true })
+    //   })
+    //   .catch((e) => console.error(`Restaurant name update fail`, e))
   })
 
   return (
