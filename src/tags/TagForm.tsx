@@ -1,4 +1,4 @@
-import { JSX } from 'solid-js'
+import { JSX, Show } from 'solid-js'
 import { createFormGroup, createFormControl } from 'solid-forms'
 
 import { Button } from '../components'
@@ -11,6 +11,7 @@ const validators = [nonEmpty]
 export default function TagForm(props: {
   tag?: Tag
   onSubmit: (t: Tag) => void
+  onDelete?: () => void
 }): JSX.Element {
   const form = createFormGroup({
     name: createFormControl('', { validators }),
@@ -47,9 +48,16 @@ export default function TagForm(props: {
       <TextInput label="Name" control={form.controls.name} />
       <TextInput label="Description" control={form.controls.description} />
       <ColorPicker control={form.controls.color} />
-      <Button type="submit" primary class="mt-2">
-        Create
-      </Button>
+      <div class="flex justify-between align-start mt-2">
+        <Button type="submit" primary>
+          {props.tag?.id ? 'Update' : 'Create'}
+        </Button>
+        <Show when={props.tag}>
+          <Button danger onclick={() => props.onDelete?.()}>
+            Delete
+          </Button>
+        </Show>
+      </div>
     </form>
   )
 }

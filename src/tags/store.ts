@@ -37,7 +37,7 @@ export class TagStore {
     this.setStore('isLoading', true)
     let pageIndex = 0
     try {
-      const page = await this.db.getPage({ page: pageIndex })
+      const page = await this.db.getPage(pageIndex)
       batch(() => {
         this.setStore('isLoading', false)
         page.forEach((c) => this.store.tags.set(c.id, c))
@@ -89,7 +89,6 @@ export class TagStore {
 
     withRollback(
       async () => {
-        this.store.tags.set(tag.id, tag)
         await this.db.update(tag)
       },
       async () => {

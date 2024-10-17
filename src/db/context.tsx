@@ -24,9 +24,9 @@ export function DbProvider(props: ParentProps): JSX.Element {
   const supabase = useSupabase()
   const auth = useAuth()
   const db = {
-    cities: new CityDb(supabase, auth),
-    restaurants: new RestaurantDb(supabase, auth),
-    tags: new TagDb(supabase, auth),
+    cities: new CityDb({ supabase, auth }),
+    restaurants: new RestaurantDb({ supabase, auth }),
+    tags: new TagDb({ supabase, auth }),
   } as Db
 
   return <DbContext.Provider value={db}>{props.children}</DbContext.Provider>

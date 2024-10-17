@@ -37,7 +37,7 @@ export class RestaurantStore {
     this.setStore('isLoading', true)
     let pageIndex = 0
     try {
-      const page = await this.db.getPage({ page: pageIndex })
+      const page = await this.db.getPage(pageIndex)
       batch(() => {
         this.setStore('isLoading', false)
         page.forEach((c) => this.store.restaurants.set(c.id, c))

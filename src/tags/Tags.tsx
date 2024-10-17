@@ -47,6 +47,13 @@ export default function Tags(): JSX.Element {
     })
   }
 
+  function onDelete() {
+    const tag = selectedTag()
+    close()
+    if (!tag) return
+    store.delete(tag.id)
+  }
+
   return (
     <div>
       <H1>
@@ -61,7 +68,11 @@ export default function Tags(): JSX.Element {
       <Show when={showModal() && selectedTag()}>
         <Modal onClose={close}>
           <ModalPanel>
-            <TagForm tag={selectedTag()!} onSubmit={update} />
+            <TagForm
+              tag={selectedTag()!}
+              onSubmit={update}
+              onDelete={onDelete}
+            />
           </ModalPanel>
         </Modal>
       </Show>
@@ -84,7 +95,7 @@ export default function Tags(): JSX.Element {
               {(tag) => {
                 return (
                   <div
-                    class="flex gap-2 items-center border-solid border-2 p-2 rounded-lg shadow-lg"
+                    class="flex gap-2 items-center border-solid border-2 p-2 rounded-lg shadow-lg cursor-pointer"
                     style={{ 'border-color': tag.color }}
                     onclick={[select, tag]}
                   >

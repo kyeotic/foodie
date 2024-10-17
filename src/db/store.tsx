@@ -41,20 +41,21 @@ export function StoresProvider(props: ParentProps): JSX.Element {
   )
 }
 
-export async function withRollback<T extends () => Promise<R>, R>(
-  action: T,
-  onFail: T,
+export async function withRollback<R>(
+  action: () => Promise<R>,
+  onFail: (error: any) => Promise<R>,
   rethrow = true,
 ): Promise<R> {
   try {
     return await action()
   } catch (e: any) {
-    const r = await onFail()
+    console.error('rollback error', e)
+    const r = await onFail(e)
     if (rethrow) throw e
     return r
   }
 }
 
 export function urlNanoid(): string {
-  return urlNano()
+  return urlNano(20)
 }
