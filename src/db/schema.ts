@@ -31,15 +31,7 @@ export type Database = {
           team_id?: string
           updated_at?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "cities_team_id_fkey"
-            columns: ["team_id"]
-            isOneToOne: false
-            referencedRelation: "teams"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       restaurants: {
         Row: {
@@ -69,15 +61,7 @@ export type Database = {
           team_id?: string
           updated_at?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "restaurants_team_id_fkey"
-            columns: ["team_id"]
-            isOneToOne: false
-            referencedRelation: "teams"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       tags: {
         Row: {
@@ -101,15 +85,7 @@ export type Database = {
           team_id?: string
           updated_at?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "tags_team_id_fkey"
-            columns: ["team_id"]
-            isOneToOne: false
-            referencedRelation: "teams"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       team_members: {
         Row: {
@@ -182,6 +158,7 @@ export type Database = {
       users: {
         Row: {
           avatar_url: string | null
+          default_city_id: string | null
           default_team_id: string | null
           email: string | null
           full_name: string | null
@@ -191,6 +168,7 @@ export type Database = {
         }
         Insert: {
           avatar_url?: string | null
+          default_city_id?: string | null
           default_team_id?: string | null
           email?: string | null
           full_name?: string | null
@@ -200,6 +178,7 @@ export type Database = {
         }
         Update: {
           avatar_url?: string | null
+          default_city_id?: string | null
           default_team_id?: string | null
           email?: string | null
           full_name?: string | null
@@ -207,7 +186,15 @@ export type Database = {
           updated_at?: string | null
           username?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "users_default_city_id_fkey"
+            columns: ["default_city_id"]
+            isOneToOne: false
+            referencedRelation: "cities"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
@@ -232,9 +219,16 @@ export type Database = {
           name: string
           owner_id: string
           updated_at: string | null
-        }
+        }[]
       }
       is_in_team: {
+        Args: {
+          team_id: string
+          user_id: string
+        }
+        Returns: boolean
+      }
+      is_team_owner: {
         Args: {
           team_id: string
           user_id: string

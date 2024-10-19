@@ -58,7 +58,7 @@ export abstract class BaseDb<
     if (error) throw error
 
     const rows = data as unknown as TableRow[]
-    this.assertSingle(rows)
+    assertSingle(rows)
 
     return this.fromDb(rows[0])
   }
@@ -73,7 +73,7 @@ export abstract class BaseDb<
 
     if (error) throw error
     const rows = data as unknown as TableRow[]
-    this.assertSingle(rows)
+    assertSingle(rows)
 
     return this.fromDb(rows[0])
   }
@@ -97,11 +97,11 @@ export abstract class BaseDb<
 
   protected abstract fromDb(row: TableRow): Type
   protected abstract toDataJson(item: Type): Json
+}
 
-  assertSingle(data: TableRow[], type = 'Select') {
-    if (data.length !== 1) {
-      console.error(`${type} bad result`, data)
-      throw new Error(`Period ${type} failed`)
-    }
+export function assertSingle<T>(data: T[], type = 'Select') {
+  if (data.length !== 1) {
+    console.error(`${type} bad result`, data)
+    throw new Error(`Period ${type} failed`)
   }
 }
