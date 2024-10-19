@@ -3,11 +3,13 @@ import { CityDb } from '../cities/db'
 import { useAuth, useSupabase } from '../auth/SupabaseProvider'
 import { RestaurantDb } from '../restaurants/db'
 import { TagDb } from '../tags/db'
+import { TeamDb } from '../teams/db'
 
 export interface Db {
   cities: CityDb
   restaurants: RestaurantDb
   tags: TagDb
+  teams: TeamDb
 }
 
 export const DbContext = createContext<Db>()
@@ -27,6 +29,7 @@ export function DbProvider(props: ParentProps): JSX.Element {
     cities: new CityDb({ supabase, auth }),
     restaurants: new RestaurantDb({ supabase, auth }),
     tags: new TagDb({ supabase, auth }),
+    teams: new TeamDb({ supabase, auth }),
   } as Db
 
   return <DbContext.Provider value={db}>{props.children}</DbContext.Provider>

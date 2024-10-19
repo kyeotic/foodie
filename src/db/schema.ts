@@ -14,29 +14,29 @@ export type Database = {
           created_at: string | null
           data: Json
           id: string
+          team_id: string
           updated_at: string | null
-          user_id: string
         }
         Insert: {
           created_at?: string | null
           data?: Json
           id?: string
+          team_id: string
           updated_at?: string | null
-          user_id: string
         }
         Update: {
           created_at?: string | null
           data?: Json
           id?: string
+          team_id?: string
           updated_at?: string | null
-          user_id?: string
         }
         Relationships: [
           {
-            foreignKeyName: "cities_user_id_fkey"
-            columns: ["user_id"]
+            foreignKeyName: "cities_team_id_fkey"
+            columns: ["team_id"]
             isOneToOne: false
-            referencedRelation: "users"
+            referencedRelation: "teams"
             referencedColumns: ["id"]
           },
         ]
@@ -48,8 +48,8 @@ export type Database = {
           data: Json
           id: string
           name: string
+          team_id: string
           updated_at: string | null
-          user_id: string
         }
         Insert: {
           city_id: string
@@ -57,8 +57,8 @@ export type Database = {
           data?: Json
           id?: string
           name: string
+          team_id: string
           updated_at?: string | null
-          user_id: string
         }
         Update: {
           city_id?: string
@@ -66,22 +66,15 @@ export type Database = {
           data?: Json
           id?: string
           name?: string
+          team_id?: string
           updated_at?: string | null
-          user_id?: string
         }
         Relationships: [
           {
-            foreignKeyName: "restaurants_city_id_fkey"
-            columns: ["city_id"]
+            foreignKeyName: "restaurants_team_id_fkey"
+            columns: ["team_id"]
             isOneToOne: false
-            referencedRelation: "cities"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "restaurants_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
+            referencedRelation: "teams"
             referencedColumns: ["id"]
           },
         ]
@@ -91,26 +84,59 @@ export type Database = {
           created_at: string | null
           data: Json
           id: string
+          team_id: string
           updated_at: string | null
-          user_id: string
         }
         Insert: {
           created_at?: string | null
           data?: Json
           id?: string
+          team_id: string
           updated_at?: string | null
-          user_id: string
         }
         Update: {
           created_at?: string | null
           data?: Json
           id?: string
+          team_id?: string
           updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tags_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_members: {
+        Row: {
+          created_at: string | null
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          team_id?: string
           user_id?: string
         }
         Relationships: [
           {
-            foreignKeyName: "tags_user_id_fkey"
+            foreignKeyName: "team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_members_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "users"
@@ -156,6 +182,7 @@ export type Database = {
       users: {
         Row: {
           avatar_url: string | null
+          default_team_id: string | null
           email: string | null
           full_name: string | null
           id: string
@@ -164,6 +191,7 @@ export type Database = {
         }
         Insert: {
           avatar_url?: string | null
+          default_team_id?: string | null
           email?: string | null
           full_name?: string | null
           id: string
@@ -172,6 +200,7 @@ export type Database = {
         }
         Update: {
           avatar_url?: string | null
+          default_team_id?: string | null
           email?: string | null
           full_name?: string | null
           id?: string
@@ -185,6 +214,39 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      are_teammates: {
+        Args: {
+          user_a: string
+          user_b: string
+        }
+        Returns: boolean
+      }
+      get_user_teams: {
+        Args: {
+          user_id: string
+        }
+        Returns: {
+          created_at: string | null
+          data: Json
+          id: string
+          name: string
+          owner_id: string
+          updated_at: string | null
+        }
+      }
+      is_in_team: {
+        Args: {
+          team_id: string
+          user_id: string
+        }
+        Returns: boolean
+      }
+      lookup_user_id: {
+        Args: {
+          username: string
+        }
+        Returns: string
+      }
       nanoid: {
         Args: {
           size?: number

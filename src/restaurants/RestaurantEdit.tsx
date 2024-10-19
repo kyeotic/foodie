@@ -24,13 +24,6 @@ export default function RestaurantEditPage(): JSX.Element {
   const params = useParams()
   const { restaurants: store } = useStores()
 
-  createEffect(() => {
-    // redirect to lowercase URL if id is not already lower
-    if (params.id && params.id.toLocaleLowerCase() !== params.id) {
-      navigate(RESTAURANT(params.id))
-    }
-  })
-
   const restaurant = createMemo(() => {
     // get by id or name, to support clean urls
     return store.get(params.id) ?? store.getByName(params.id)
@@ -75,16 +68,6 @@ export function RestaurantEdit(props: { restaurant: Restaurant }): JSX.Element {
       form.controls.name.markTouched(false)
       navigate(RESTAURANT(name), { replace: true })
     })
-
-    // TODO - this causes a flash-404 while the update resolves async
-    //        find a way to stop the error from showing while this loads
-    // store
-    //   .update({ ...props.restaurant, name })
-    //   .then(() => {
-    //     form.controls.name.markTouched(false)
-    //     navigate(RESTAURANT(name), { replace: true })
-    //   })
-    //   .catch((e) => console.error(`Restaurant name update fail`, e))
   })
 
   return (

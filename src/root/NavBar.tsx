@@ -1,5 +1,5 @@
 import { A } from '@solidjs/router'
-import { CITIES, TAGS, USER_SECURITY, UTIL } from './routes'
+import { CITIES, TAGS, TEAMS, USER_SECURITY, UTIL } from './routes'
 
 export default function NavBar() {
   const navLinkClass = 'flex gap-2 justify-center items-center'
@@ -31,6 +31,11 @@ export default function NavBar() {
         <A href={TAGS} class={navLinkClass} activeClass={navActiveClass}>
           <i class="fa-solid fa-tag" />
           <span class="flex-0 font-bold text-xl">Tags</span>
+        </A>
+
+        <A href={TEAMS} class={navLinkClass} activeClass={navActiveClass}>
+          <i class="fa-solid fa-people-group" />
+          <span class="flex-0 font-bold text-xl">Teams</span>
         </A>
       </div>
 

@@ -5,6 +5,8 @@ import NewRestaurantPage from '../restaurants/RestaurantNew'
 import Restaurants from '../restaurants/Restaurants'
 import RestaurantEditPage from '../restaurants/RestaurantEdit'
 import Tags from '../tags/Tags'
+import Teams from '../teams/Teams'
+import TeamEditPage from '../teams/TeamEdit'
 
 export const HOME = '/'
 export const UTIL = '/util'
@@ -19,6 +21,9 @@ export const RESTAURANTS_NEW = '/restaurants/new'
 export const RESTAURANT = (id: string) => `/restaurants/${id ?? ''}`
 
 export const TAGS = '/tags'
+
+export const TEAMS = '/teams'
+export const TEAM = (id: string) => `/teams/${id}`
 
 export const routes = [
   {
@@ -52,5 +57,13 @@ export const routes = [
   {
     path: TAGS,
     component: () => <Tags />,
+  },
+  {
+    path: TEAMS,
+    component: () => <Teams />,
+  },
+  {
+    path: TEAM(':id'),
+    component: () => <TeamEditPage />,
   },
 ]

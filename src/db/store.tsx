@@ -4,6 +4,7 @@ import { useDb } from './context'
 import { RestaurantStore } from '../restaurants/store'
 import { nanoid, customAlphabet } from 'nanoid'
 import { TagStore } from '../tags/store'
+import { TeamStore } from '../teams/store'
 
 const urlAlphabet =
   '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -13,6 +14,7 @@ export interface Stores {
   cities: CityStore
   restaurants: RestaurantStore
   tags: TagStore
+  teams: TeamStore
 }
 
 export const StoreContext = createContext<Stores>()
@@ -32,6 +34,7 @@ export function StoresProvider(props: ParentProps): JSX.Element {
     cities: new CityStore(db.cities),
     restaurants: new RestaurantStore(db.restaurants),
     tags: new TagStore(db.tags),
+    teams: new TeamStore(db.teams),
   } as Stores
 
   return (

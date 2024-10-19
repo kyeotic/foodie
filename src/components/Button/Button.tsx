@@ -12,8 +12,8 @@ export function buttonStyle(
     props.danger
       ? 'bg-red-400 hover:bg-red-700'
       : props.primary
-      ? 'bg-green-600 hover:bg-blue-700'
-      : 'bg-slate-400 hover:bg-slate-700',
+        ? 'bg-green-600 hover:bg-blue-700'
+        : 'bg-slate-400 hover:bg-slate-700',
   )
 }
 
