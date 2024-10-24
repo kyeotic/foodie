@@ -1,0 +1,45 @@
+import { For, JSX, Show } from 'solid-js'
+import { useStores } from '../db/store'
+import { Swatch, Toggle } from '../components'
+import { without } from 'lodash'
+
+export default function TagSelect(props: {
+  teamId: string
+  selected?: string[]
+  onChange: (tags: string[]) => void
+}): JSX.Element {
+  const { tags: store } = useStores()
+
+  function toggle(tagId: string, checked: boolean) {
+    const selected = props.selected ?? []
+    props.onChange(checked ? selected?.concat(tagId) : without(selected, tagId))
+  }
+
+  return (
+    <div class="flex">
+      <Show when={!store.tags.length}>
+        <span class="mt-4">No Tags</span>
+      </Show>
+      <div class="grid grid-flow-col auto-cols-max gap-4 mt-4">
+        <For each={store.tags}>
+          {(tag) => {
+            return (
+              <div
+                class="flex gap-2 items-center border-solid border-2 p-2 rounded-lg shadow-lg cursor-pointer"
+                style={{ 'border-color': tag.color }}
+              >
+                <Swatch color={tag.color} />
+                {/* <span class="text-l">{tag.name}</span> */}
+                <Toggle
+                  label={tag.name}
+                  isChecked={props.selected?.includes(tag.id) ?? false}
+                  onChange={(checked) => toggle(tag.id, checked)}
+                />
+              </div>
+            )
+          }}
+        </For>
+      </div>
+    </div>
+  )
+}

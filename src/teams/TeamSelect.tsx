@@ -6,8 +6,12 @@ import { Select, createOptions } from '@thisbeyond/solid-select'
 import { Label } from '../components'
 import { nonNull } from '../components/Forms/validators'
 
-export function createTeamControl(): IFormControl<string | null> {
-  return createFormControl(null as string | null, { validators: [nonNull] })
+import '@thisbeyond/solid-select/style.css'
+
+export function createTeamControl(
+  initialId: string | null = null,
+): IFormControl<string | null> {
+  return createFormControl(initialId, { validators: [nonNull] })
 }
 
 export default function TeamSelect(

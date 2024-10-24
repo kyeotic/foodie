@@ -39,7 +39,9 @@ export class RestaurantDb extends BaseDb<
   async create(restaurant: Restaurant): Promise<Restaurant> {
     return this.createRow({
       id: restaurant.id,
-      user_id: this.userId,
+      name: restaurant.name,
+      team_id: restaurant.teamId,
+      city_id: restaurant.cityId,
       data: restaurant as unknown as Json,
     })
   }

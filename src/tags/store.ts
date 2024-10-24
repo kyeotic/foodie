@@ -68,6 +68,10 @@ export class TagStore {
     )
   }
 
+  getTeamTags(teamId: string): Tag[] {
+    return this.tags.filter((t) => t.teamId === teamId)
+  }
+
   create(tag: Tag): Tag {
     this.store.tags.set(tag.id, tag)
 

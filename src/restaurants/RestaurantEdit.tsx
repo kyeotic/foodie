@@ -1,7 +1,6 @@
 import { useNavigate, useParams } from '@solidjs/router'
 import {
   batch,
-  createEffect,
   createMemo,
   createRenderEffect,
   JSX,
@@ -9,15 +8,15 @@ import {
   Switch,
 } from 'solid-js'
 import { useStores } from '../db/store'
-import { Button, H1, PageLoader } from '../components'
+import { H1, PageLoader } from '../components'
 import Error404 from '../components/Error404'
 import { Restaurant } from './restaurant'
 import { createFormControl, createFormGroup } from 'solid-forms'
 import { RESTAURANT } from '../root/routes'
 import { nonEmpty } from '../components/Forms/validators'
 import { formNoop, TextInput } from '../components/Forms'
-import Select from '../components/Forms/Select'
 import { unwrap } from 'solid-js/store'
+import TagSelect from '../tags/TagSelect'
 
 export default function RestaurantEditPage(): JSX.Element {
   const navigate = useNavigate()
@@ -61,7 +60,7 @@ export function RestaurantEdit(props: { restaurant: Restaurant }): JSX.Element {
     const oldName = unwrap(props.restaurant.name)
 
     batch(() => {
-      store.updateSync({ ...props.restaurant, name }, () => {
+      store.update({ ...props.restaurant, name }, () => {
         form.controls.name.setValue(oldName)
         navigate(RESTAURANT(oldName))
       })
@@ -70,11 +69,21 @@ export function RestaurantEdit(props: { restaurant: Restaurant }): JSX.Element {
     })
   })
 
+  function updateTags(newTags: string[]) {
+    console.log('new tags', newTags)
+    store.update({ ...props.restaurant, tags: newTags })
+  }
+
   return (
     <div class="p-8">
       <H1>{props.restaurant.name}</H1>
       <form onSubmit={formNoop}>
         <TextInput label="Name" control={form.controls.name} />
+        <TagSelect
+          teamId={props.restaurant.teamId}
+          selected={props.restaurant.tags}
+          onChange={updateTags}
+        />
         {/* <Select control={form.controls.cityId} options={availableCities()} /> */}
       </form>
     </div>

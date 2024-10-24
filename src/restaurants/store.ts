@@ -74,24 +74,24 @@ export class RestaurantStore {
     return dbRestaurant
   }
 
-  async update(restaurant: Restaurant): Promise<void> {
-    const current = this.store.restaurants.get(restaurant.id)
-    if (!current) {
-      throw Error('restaurant not found, cannot update')
-    }
+  // async update(restaurant: Restaurant): Promise<void> {
+  //   const current = this.store.restaurants.get(restaurant.id)
+  //   if (!current) {
+  //     throw Error('restaurant not found, cannot update')
+  //   }
 
-    await withRollback(
-      async () => {
-        this.store.restaurants.set(restaurant.id, restaurant)
-        await this.db.update(restaurant)
-      },
-      async () => {
-        this.store.restaurants.set(restaurant.id, current)
-      },
-    )
-  }
+  //   await withRollback(
+  //     async () => {
+  //       this.store.restaurants.set(restaurant.id, restaurant)
+  //       await this.db.update(restaurant)
+  //     },
+  //     async () => {
+  //       this.store.restaurants.set(restaurant.id, current)
+  //     },
+  //   )
+  // }
 
-  updateSync(restaurant: Restaurant, onRollback?: () => void): void {
+  update(restaurant: Restaurant, onRollback?: () => void): void {
     const current = untrack(() =>
       unwrap(this.store.restaurants.get(restaurant.id)),
     )
