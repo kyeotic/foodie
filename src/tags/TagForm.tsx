@@ -6,7 +6,7 @@ import { ColorPicker, TextInput } from '../components/Forms'
 import { Tag, defaultTagColor, init } from './tag'
 import { nonEmpty, nonNull } from '../components/Forms/validators'
 import { useStores } from '../db/store'
-import TeamSelect from '../teams/TeamSelect'
+import TeamSelect, { createTeamControl } from '../teams/TeamSelect'
 
 const validators = [nonEmpty]
 
@@ -21,15 +21,7 @@ export default function TagForm(props: {
     name: createFormControl('', { validators }),
     description: createFormControl('', { validators }),
     color: createFormControl(defaultTagColor, { validators }),
-    team: createFormControl(users.self?.defaultTeamId ?? null, {
-      validators: [nonNull],
-    }),
-  })
-
-  // Handle self late-loading
-  createEffect(() => {
-    if (!users.self?.defaultTeamId) return
-    form.controls.team.setValue(users.self?.defaultTeamId)
+    team: createTeamControl(),
   })
 
   function reset() {
@@ -65,6 +57,7 @@ export default function TagForm(props: {
       <TextInput label="Description" control={form.controls.description} />
       <TeamSelect control={form.controls.team} />
       <ColorPicker control={form.controls.color} />
+
       <div class="flex justify-between align-start mt-2">
         <Button type="submit" primary>
           {props.tag?.id ? 'Update' : 'Create'}

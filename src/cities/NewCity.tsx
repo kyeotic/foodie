@@ -1,13 +1,13 @@
-import { createEffect, JSX } from 'solid-js'
+import { JSX } from 'solid-js'
 import { useStores } from '../db/store'
 import { H1, Button } from '../components'
 import { TextInput } from '../components/Forms'
 import { createFormControl, createFormGroup } from 'solid-forms'
-import { nonEmpty, nonNull } from '../components/Forms/validators'
+import { nonEmpty } from '../components/Forms/validators'
 import { init } from './city'
 import { useNavigate } from '@solidjs/router'
 import { CITIES } from '../root/routes'
-import TeamSelect from '../teams/TeamSelect'
+import TeamSelect, { createTeamControl } from '../teams/TeamSelect'
 
 const validators = [nonEmpty]
 
@@ -18,16 +18,8 @@ export default function NewCityPage(): JSX.Element {
   const form = createFormGroup({
     name: createFormControl('', { validators }),
     state: createFormControl('', { validators }),
-    team: createFormControl(users.self?.defaultTeamId ?? null, {
-      validators: nonNull,
-    }),
+    team: createTeamControl(),
     shortName: createFormControl('', { validators }),
-  })
-
-  // Handle self late-loading
-  createEffect(() => {
-    if (!users.self?.defaultTeamId) return
-    form.controls.team.setValue(users.self?.defaultTeamId)
   })
 
   async function submit(e: Event) {

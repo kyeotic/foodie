@@ -24,6 +24,7 @@ export default function Tags(): JSX.Element {
 
   function update(tag: Tag) {
     store.update(tag)
+    setModal(false)
   }
 
   function select(tag: Tag) {

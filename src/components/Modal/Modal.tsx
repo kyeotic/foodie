@@ -36,7 +36,7 @@ export default function Modal(
           <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
             <div
               onclick={stopBubble}
-              class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg"
+              class="relative transform  rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg"
             >
               <Show when={props.onClose}>
                 <div class="absolute top-0 right-0 pt-4 pr-4">

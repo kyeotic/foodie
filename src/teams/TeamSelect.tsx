@@ -1,9 +1,14 @@
-import { JSX, mergeProps, Show, splitProps } from 'solid-js'
+import { createEffect, JSX, mergeProps, Show, splitProps } from 'solid-js'
 import { createFormControl, IFormControl } from 'solid-forms'
 import { useStores } from '../db/store'
 import { Team } from './team'
 import { Select, createOptions } from '@thisbeyond/solid-select'
 import { Label } from '../components'
+import { nonNull } from '../components/Forms/validators'
+
+export function createTeamControl(): IFormControl<string | null> {
+  return createFormControl(null as string | null, { validators: [nonNull] })
+}
 
 export default function TeamSelect(
   props: JSX.InputHTMLAttributes<HTMLInputElement> & {
@@ -11,7 +16,13 @@ export default function TeamSelect(
     control: IFormControl<string | null>
   },
 ): JSX.Element {
-  const { teams: store } = useStores()
+  const { teams: store, users } = useStores()
+
+  // Handle user default late-loading
+  createEffect(() => {
+    if (!users.self?.defaultTeamId || props.control.value) return
+    props.control.setValue(users.self?.defaultTeamId)
+  })
 
   const [local, rest] = splitProps(
     mergeProps(
