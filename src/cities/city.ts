@@ -1,12 +1,11 @@
 import { urlNanoid } from '../db/store'
-import { parseJSON } from 'date-fns'
-import { filter } from 'lodash'
 
 export interface SerializableCity {
   id: string
   name: string
   state: string
   shortName: string
+  teamId: string
   // gps: something
 }
 
@@ -20,10 +19,13 @@ export function deserialize(json: SerializableCity): City {
   return { ...json }
 }
 
-export function init(city: Partial<City>): City {
+export function init(
+  city: Partial<City> & { name: string; teamId: string },
+): City {
   return {
     id: city.id ?? urlNanoid(),
-    name: city.name ?? '',
+    name: city.name,
+    teamId: city.teamId,
     state: city.state ?? '',
     shortName: city.shortName ?? '',
   }

@@ -34,7 +34,7 @@ export class CityDb extends BaseDb<
   async create(city: City): Promise<City> {
     return this.createRow({
       id: city.id,
-      user_id: this.userId,
+      team_id: city.teamId,
       data: city as unknown as Json,
     })
   }

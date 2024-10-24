@@ -90,12 +90,17 @@ export class TeamDb {
   }
 
   async getMembers(teamId: string): Promise<TeamMember[]> {
-    const { data, error } = await this.supabase.from(TEAM_MEMBERS).select(`
+    const { data, error } = await this.supabase
+      .from(TEAM_MEMBERS)
+      .select(
+        `
         team_id,
         user_id,
         teams (name),
         users (username)
-      `)
+      `,
+      )
+      .eq('team_id', teamId)
 
     if (error) throw error
     const rows = data as unknown as TeamMemberRow[]

@@ -28,7 +28,7 @@ export class TagDb extends BaseDb<Tag, Tag, TableName, Table, TableRow> {
   async create(tag: Tag): Promise<Tag> {
     return this.createRow({
       id: tag.id,
-      user_id: this.userId,
+      team_id: tag.teamId,
       data: tag as unknown as Json,
     })
   }

@@ -2,20 +2,31 @@ import { createSignal, For, JSX, Show } from 'solid-js'
 import { A } from '@solidjs/router'
 
 import { useStores } from '../db/store'
-import { H1, Button, Modal, ModalPanel, PageLoader } from '../components'
+import {
+  H1,
+  Button,
+  Modal,
+  ModalPanel,
+  PageLoader,
+  Toggle,
+} from '../components'
 import { createFormControl } from 'solid-forms'
 import { nonEmpty } from '../components/Forms/validators'
 import { TextInput } from '../components/Forms'
 import { TEAM } from '../root/routes'
 
 export default function Teams(): JSX.Element {
-  const { teams: store } = useStores()
+  const { teams: store, users } = useStores()
 
   const [showModal, setModal] = createSignal(false)
 
   function create(name: string) {
     setModal(false)
     store.create(name)
+  }
+
+  function setDefaultTeam(teamId: string, checked: boolean) {
+    users.setDefaultTeam(checked ? teamId : null)
   }
 
   return (
@@ -52,6 +63,9 @@ export default function Teams(): JSX.Element {
                   <th scope="col" class="px-6 py-3">
                     Owner
                   </th>
+                  <th scope="col" class="px-6 py-3">
+                    Default
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -71,6 +85,16 @@ export default function Teams(): JSX.Element {
                           <A href={TEAM(team.id)} class="block px-6 py-4">
                             {team.ownerUsername}
                           </A>
+                        </td>
+                        <td>
+                          <span class="block px-6 py-4">
+                            <Toggle
+                              isChecked={users.self?.defaultTeamId === team.id}
+                              onChange={(checked) =>
+                                setDefaultTeam(team.id, checked)
+                              }
+                            />
+                          </span>
                         </td>
                       </tr>
                     )

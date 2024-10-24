@@ -6,6 +6,11 @@ export function nonEmpty(raw: string): ValidationErrors | null {
   return null
 }
 
+export function nonNull(raw: any): ValidationErrors | null {
+  if (raw != null) return null
+  return { isNull: 'Must be set' }
+}
+
 export function isNumber(raw: string): ValidationErrors | null {
   if (Number.isNaN(parseFloat(raw))) return { isNaN: 'Must be a number' }
   return null

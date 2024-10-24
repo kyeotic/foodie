@@ -2,7 +2,7 @@ import { AuthSession } from '@supabase/supabase-js'
 
 import { type AppSupabaseClient } from '../auth/supabase'
 import { Database, Json } from '../db/schema'
-import { BaseDb } from '../db/baseDb'
+import { assertSingle, BaseDb } from '../db/baseDb'
 
 const PAGE_SIZE = 20
 const TABLE = 'users'
@@ -13,10 +13,10 @@ type TableRow = Table['Row']
 
 export interface User {
   id: string
-  email?: string
-  username?: string
-  defaultTeamId?: string
-  defaultCityId?: string
+  email: string | null
+  username: string | null
+  defaultTeamId: string | null
+  defaultCityId: string | null
 }
 
 export class UserDb {
@@ -31,7 +31,10 @@ export class UserDb {
   }
 
   async getSelf(): Promise<User> {
-    const props = await this.supabase.from(TABLE).select().eq('id', this.userId)
+    const { data, error } = await this.supabase
+      .from(TABLE)
+      .select()
+      .eq('id', this.userId)
 
     if (error) throw error
 
@@ -39,6 +42,21 @@ export class UserDb {
     assertSingle(rows)
 
     return this.fromDb(rows[0])
+  }
+
+  async update(user: User): Promise<User> {
+    const { data, error } = await this.supabase
+      .from(TABLE)
+      .update({
+        default_city_id: user.defaultCityId,
+        default_team_id: user.defaultTeamId,
+        username: user.username,
+      })
+      .eq('id', user.id)
+
+    if (error) throw error
+
+    return user
   }
 
   fromDb(row: TableRow): User {
