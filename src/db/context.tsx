@@ -1,14 +1,14 @@
 import { createContext, useContext, type ParentProps, type JSX } from 'solid-js'
 import { CityDb } from '../cities/db'
 import { useAuth, useSupabase } from '../auth/SupabaseProvider'
-import { RestaurantDb } from '../restaurants/db'
+import { PlaceDb } from '../places/db'
 import { TagDb } from '../tags/db'
 import { TeamDb } from '../teams/db'
 import { UserDb } from '../user/db'
 
 export interface Db {
   cities: CityDb
-  restaurants: RestaurantDb
+  places: PlaceDb
   tags: TagDb
   teams: TeamDb
   users: UserDb
@@ -29,7 +29,7 @@ export function DbProvider(props: ParentProps): JSX.Element {
   const auth = useAuth()
   const db = {
     cities: new CityDb({ supabase, auth }),
-    restaurants: new RestaurantDb({ supabase, auth }),
+    places: new PlaceDb({ supabase, auth }),
     tags: new TagDb({ supabase, auth }),
     teams: new TeamDb({ supabase, auth }),
     users: new UserDb({ supabase, auth }),

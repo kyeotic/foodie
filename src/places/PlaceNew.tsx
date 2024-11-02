@@ -6,15 +6,15 @@ import { useStores } from '../db/store'
 import { H1, Button } from '../components'
 import { TextInput } from '../components/Forms'
 import { nonEmpty } from '../components/Forms/validators'
-import { init } from './restaurant'
-import { RESTAURANT } from '../root/routes'
+import { init } from './place'
+import { PLACE } from '../root/routes'
 import CitySelect, { createCityControl } from '../cities/CitySelect'
 import TeamSelect, { createTeamControl } from '../teams/TeamSelect'
 
 const validators = [nonEmpty]
 
-export default function NewRestaurantPage(): JSX.Element {
-  const { restaurants: store, cities } = useStores()
+export default function NewPlacePage(): JSX.Element {
+  const { places: store, cities } = useStores()
   const navigate = useNavigate()
 
   const form = createFormGroup({
@@ -38,12 +38,12 @@ export default function NewRestaurantPage(): JSX.Element {
 
     await store.create(r)
 
-    navigate(RESTAURANT(r.id))
+    navigate(PLACE(r.id))
   }
 
   return (
     <div class="p-8">
-      <H1>New Restaurant</H1>
+      <H1>New Place</H1>
       <form onsubmit={submit}>
         <TextInput label="Name" control={form.controls.name} />
         <CitySelect control={form.controls.cityId} />

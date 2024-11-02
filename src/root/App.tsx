@@ -8,6 +8,7 @@ import Auth from '../auth/Auth'
 import { routes } from './routes'
 import { DbProvider } from '../db/context'
 import { StoresProvider } from '../db/store'
+import { MapsProvider } from '../components/Maps/api'
 
 export default function Root() {
   const Routes = useRoutes(routes)
@@ -20,7 +21,9 @@ export default function Root() {
           <Auth>
             <DbProvider>
               <StoresProvider>
-                <Routes />
+                <MapsProvider>
+                  <Routes />
+                </MapsProvider>
               </StoresProvider>
             </DbProvider>
           </Auth>

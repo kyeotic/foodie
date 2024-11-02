@@ -17,5 +17,6 @@
   "scope": "/",
   "display": "fullscreen",
   "theme_color": "#da934e",
-  "background_color": "#0c5685"
+  "background_color": "#0c5685",
+  "permissions": ["geolocation"]
 }

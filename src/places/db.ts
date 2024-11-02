@@ -5,21 +5,21 @@ import { Database, Json } from '../db/schema'
 import {
   deserialize,
   serialize,
-  type Restaurant,
-  type SerializableRestaurant,
-} from './restaurant'
+  type Place,
+  type SerializablePlace,
+} from './place'
 import { BaseDb } from '../db/baseDb'
 
 const PAGE_SIZE = 20
-const TABLE = 'restaurants'
+const TABLE = 'places'
 
 type TableName = typeof TABLE
 type Table = Database['public']['Tables'][TableName]
 type TableRow = Table['Row']
 
-export class RestaurantDb extends BaseDb<
-  Restaurant,
-  SerializableRestaurant,
+export class PlaceDb extends BaseDb<
+  Place,
+  SerializablePlace,
   TableName,
   Table,
   TableRow
@@ -36,21 +36,21 @@ export class RestaurantDb extends BaseDb<
     })
   }
 
-  async create(restaurant: Restaurant): Promise<Restaurant> {
+  async create(place: Place): Promise<Place> {
     return this.createRow({
-      id: restaurant.id,
-      name: restaurant.name,
-      team_id: restaurant.teamId,
-      city_id: restaurant.cityId,
-      data: restaurant as unknown as Json,
+      id: place.id,
+      name: place.name,
+      team_id: place.teamId,
+      city_id: place.cityId,
+      data: place as unknown as Json,
     })
   }
 
-  protected fromDb(row: TableRow): Restaurant {
+  protected fromDb(row: TableRow): Place {
     return deserialize({ id: row.id, ...(row.data as any) })
   }
 
-  protected toDataJson(item: Restaurant): Json {
+  protected toDataJson(item: Place): Json {
     return serialize(item) as unknown as Json
   }
 }

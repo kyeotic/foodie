@@ -12,6 +12,7 @@
   "type": "module",
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.3",
+    "@types/google.maps": "^3.58.1",
     "@types/lodash": "^4.14.191",
     "autoprefixer": "^10.4.13",
     "postcss": "^8.4.19",
@@ -24,6 +25,7 @@
     "vite-plugin-solid": "^2.5.0"
   },
   "dependencies": {
+    "@googlemaps/js-api-loader": "github:googlemaps/js-api-loader",
     "@solid-primitives/map": "^0.4.13",
     "@solidjs/router": "^0.8.2",
     "@supabase/supabase-js": "^2.2.3",

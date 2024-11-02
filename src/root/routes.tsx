@@ -1,9 +1,9 @@
 import UserSecurity from '../auth/UserSecurity'
 import NewCityPage from '../cities/NewCity'
 import Cities from '../cities/Cities'
-import NewRestaurantPage from '../restaurants/RestaurantNew'
-import Restaurants from '../restaurants/Restaurants'
-import RestaurantEditPage from '../restaurants/RestaurantEdit'
+import NewPlacePage from '../places/PlaceNew'
+import Places from '../places/Places'
+import PlaceEditPage from '../places/PlaceEdit'
 import Tags from '../tags/Tags'
 import Teams from '../teams/Teams'
 import TeamEditPage from '../teams/TeamEdit'
@@ -16,9 +16,9 @@ export const CITIES = '/cities'
 export const CITIES_NEW = '/cities/new'
 export const CITY = (id: string) => `/cities/${id}`
 
-export const RESTAURANTS = '/restaurants'
-export const RESTAURANTS_NEW = '/restaurants/new'
-export const RESTAURANT = (id: string) => `/restaurants/${id ?? ''}`
+export const PLACES = '/places'
+export const PLACES_NEW = '/places/new'
+export const PLACE = (id: string) => `/places/${id ?? ''}`
 
 export const TAGS = '/tags'
 
@@ -28,7 +28,7 @@ export const TEAM = (id: string) => `/teams/${id}`
 export const routes = [
   {
     path: HOME,
-    component: () => <Restaurants />,
+    component: () => <Places />,
   },
   {
     path: USER_SECURITY,
@@ -43,16 +43,16 @@ export const routes = [
     component: () => <Cities />,
   },
   {
-    path: RESTAURANTS_NEW,
-    component: () => <NewRestaurantPage />,
+    path: PLACES_NEW,
+    component: () => <NewPlacePage />,
   },
   {
-    path: RESTAURANTS,
-    component: () => <Restaurants />,
+    path: PLACES,
+    component: () => <Places />,
   },
   {
-    path: RESTAURANT(':id'),
-    component: () => <RestaurantEditPage />,
+    path: PLACE(':id'),
+    component: () => <PlaceEditPage />,
   },
   {
     path: TAGS,
