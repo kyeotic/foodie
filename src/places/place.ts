@@ -11,7 +11,7 @@ export interface SerializablePlace {
   cityId: string
   teamId: string
   address: string
-  location: string // replace with GPS type
+  googleMapsPlace?: GoogleMapPlace
   tags: string[]
 }
 
@@ -21,7 +21,6 @@ export interface Place {
   cityId: string
   teamId: string
   address: string
-  location: string // replace with GPS type
   tags: string[]
   googleMapsPlace?: GoogleMapPlace
 }
@@ -50,7 +49,6 @@ export function init(
     cityId: place.cityId,
     teamId: place.teamId,
     address: place.address ?? '',
-    location: place.location ?? '',
     tags: [],
     googleMapsPlace: place.googleMapsPlace,
   }

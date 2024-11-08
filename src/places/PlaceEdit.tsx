@@ -28,7 +28,6 @@ import TagSelect from '../tags/TagSelect'
 import PlaceSelect from '../components/Maps/PlaceSelect'
 
 export default function PlaceEditPage(): JSX.Element {
-  const navigate = useNavigate()
   const params = useParams()
   const { places: store } = useStores()
 
@@ -61,8 +60,6 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
     validators: [nonEmpty],
   })
 
-  const [placeRef, setPlace] = createSignal<GoogleMapPlace | null>(null)
-
   function updateName(e: Event) {
     e.preventDefault()
     if (!name.isValid || !name.isTouched || name.value === props.place.name)
@@ -84,6 +81,10 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
 
   function updateTags(newTags: string[]) {
     store.update({ ...props.place, tags: newTags })
+  }
+
+  function updatePlace(place: GoogleMapPlace) {
+    store.update({ ...props.place, googleMapsPlace: place })
   }
 
   return (
@@ -115,11 +116,18 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
         onChange={updateTags}
       />
 
-      {placeRef()!! && <pre>{JSON.stringify(placeRef(), null, 2)}</pre>}
-      {placeRef()!! && (
-        <MapLink google address={placeRef()?.formattedAddress!} />
+      <PlaceSelect onChange={(p) => updatePlace(p)} />
+      {props.place.googleMapsPlace!! && (
+        <>
+          <span class="block">
+            {props.place.googleMapsPlace?.formattedAddress}
+          </span>
+          <MapLink
+            google
+            address={props.place.googleMapsPlace?.formattedAddress!}
+          />
+        </>
       )}
-      <PlaceSelect onChange={(p) => setPlace(p)} />
     </div>
   )
 }

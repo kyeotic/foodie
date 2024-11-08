@@ -1,14 +1,22 @@
 import { type JSX, splitProps, mergeProps } from 'solid-js'
 import classnames from 'classnames'
 
+interface ButtonProps {
+  primary?: boolean
+  danger?: boolean
+  small?: boolean
+}
+
 export function buttonStyle(
-  props: { primary?: boolean; danger?: boolean } = {
+  props: ButtonProps = {
     primary: false,
     danger: false,
+    small: false,
   },
 ): string {
   return classnames(
-    'text-white font-bold py-2 px-4 rounded',
+    'text-white font-bold rounded',
+    props.small ? 'py-1 px-2' : 'py-2 px-4',
     props.danger
       ? 'bg-red-400 hover:bg-red-700'
       : props.primary
@@ -18,17 +26,14 @@ export function buttonStyle(
 }
 
 export default function Button(
-  props: JSX.ButtonHTMLAttributes<HTMLButtonElement> & {
-    primary?: boolean
-    danger?: boolean
-  },
+  props: JSX.ButtonHTMLAttributes<HTMLButtonElement> & ButtonProps,
 ): JSX.Element {
   let [local, rest] = splitProps(
     mergeProps(
       { type: 'button' as JSX.ButtonHTMLAttributes<HTMLButtonElement>['type'] },
       props,
     ),
-    ['class', 'primary', 'danger'],
+    ['class', 'primary', 'danger', 'small'],
   )
   return (
     <button {...rest} class={classnames(local.class, buttonStyle(local))} />
