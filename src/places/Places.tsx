@@ -18,7 +18,7 @@ export default function Places(): JSX.Element {
   return (
     <div>
       <H1 class="flex flex-row items-center">
-        Teams
+        Places
         <span class="block text-base ml-2"></span>
         <A
           href={PLACES_NEW}
