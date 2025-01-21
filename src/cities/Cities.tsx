@@ -1,7 +1,7 @@
 import { For, JSX, Show } from 'solid-js'
 import { useStores } from '../db/store'
 import { A } from '@solidjs/router'
-import { H1, buttonStyle, PageLoader, Toggle } from '../components'
+import { H1, buttonStyle, PageLoader, Toggle, PageHeader } from '../components'
 import { CITIES_NEW, CITY } from '../root/routes'
 
 export default function Cities(): JSX.Element {
@@ -13,15 +13,7 @@ export default function Cities(): JSX.Element {
 
   return (
     <div>
-      <H1>
-        Cities{' '}
-        <A
-          href={CITIES_NEW}
-          class={buttonStyle({ primary: true }) + ' text-base '}
-        >
-          Create
-        </A>
-      </H1>
+      <PageHeader title="Cities" actionHref={CITIES_NEW} />
 
       <Show when={!store.isLoading} fallback={<PageLoader />}>
         <div class="mt-4">

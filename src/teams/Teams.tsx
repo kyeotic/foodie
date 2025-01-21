@@ -10,6 +10,7 @@ import {
   PageLoader,
   Toggle,
   Table,
+  PageHeader,
 } from '../components'
 import { createFormControl } from 'solid-forms'
 import { nonEmpty } from '../components/Forms/validators'
@@ -29,14 +30,16 @@ export default function Teams(): JSX.Element {
 
   return (
     <div>
-      <H1 class="flex flex-row items-center">
-        Teams
-        <span class="block text-base ml-2">
-          <Button primary small onclick={() => setModal(true)}>
-            <i class="fa-solid fa-plus text-lg" />
-          </Button>
-        </span>
-      </H1>
+      <PageHeader
+        title="Teams"
+        action={
+          <span>
+            <Button primary onclick={() => setModal(true)}>
+              New <i class="fa-solid fa-plus" />
+            </Button>
+          </span>
+        }
+      />
 
       <Show when={showModal()}>
         <Modal onClose={() => setModal(false)}>

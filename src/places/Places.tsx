@@ -9,6 +9,7 @@ import {
   H2,
   Button,
   Table,
+  PageHeader,
 } from '../components'
 import { PLACE, PLACES_NEW } from '../root/routes'
 
@@ -17,16 +18,7 @@ export default function Places(): JSX.Element {
 
   return (
     <div>
-      <H1 class="flex flex-row items-center">
-        Places
-        <span class="block text-base ml-2"></span>
-        <A
-          href={PLACES_NEW}
-          class={buttonStyle({ primary: true, small: true })}
-        >
-          <i class="fa-solid fa-plus text-lg" />
-        </A>
-      </H1>
+      <PageHeader title="Places" actionHref={PLACES_NEW} />
 
       <Show when={!store.isLoading} fallback={<PageLoader />}>
         <div>

@@ -33,7 +33,9 @@ export default function PlaceEditPage(): JSX.Element {
 
   const place = createMemo(() => {
     // get by id or name, to support clean urls
-    return store.get(params.id) ?? store.getByName(params.id)
+    const name = decodeURI(params.id)
+    console.log('place id', name)
+    return store.get(name) ?? store.getByName(name)
   })
 
   return (

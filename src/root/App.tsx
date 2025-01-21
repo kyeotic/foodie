@@ -1,18 +1,19 @@
-import { ErrorBoundary, JSX, onMount } from 'solid-js'
+import { ErrorBoundary, JSX, onMount, ParentProps } from 'solid-js'
 import { MODAL_ROOT_ID } from '../components/Modal/Modal'
-import { useNavigate, useRoutes } from '@solidjs/router'
 import { Toaster } from 'solid-toast'
 
 import NavBar from './NavBar'
 import Auth from '../auth/Auth'
-import { routes } from './routes'
+import { Routes } from './routes'
 import { DbProvider } from '../db/context'
 import { StoresProvider } from '../db/store'
 import { MapsProvider } from '../components/Maps/api'
 
 export default function Root() {
-  const Routes = useRoutes(routes)
+  return <Routes root={App} />
+}
 
+function App(props: ParentProps): JSX.Element {
   return (
     <ErrorBoundary fallback={(err) => err}>
       <div class="w-full flex flex-col min-h-screen max-h-screen">
@@ -21,9 +22,7 @@ export default function Root() {
           <Auth>
             <DbProvider>
               <StoresProvider>
-                <MapsProvider>
-                  <Routes />
-                </MapsProvider>
+                <MapsProvider>{props.children}</MapsProvider>
               </StoresProvider>
             </DbProvider>
           </Auth>

@@ -27,7 +27,7 @@
   "dependencies": {
     "@googlemaps/js-api-loader": "github:googlemaps/js-api-loader",
     "@solid-primitives/map": "^0.4.13",
-    "@solidjs/router": "^0.8.2",
+    "@solidjs/router": "^0.15.3",
     "@supabase/supabase-js": "^2.2.3",
     "@thednp/solid-color-picker": "^0.0.12",
     "@thisbeyond/solid-select": "^0.15.0",
@@ -38,7 +38,7 @@
     "lodash": "^4.17.21",
     "nanoid": "^4.0.0",
     "solid-forms": "^0.4.6",
-    "solid-js": "^1.6.2",
+    "solid-js": "^1.9.4",
     "solid-toast": "^0.4.0",
     "store2": "^2.14.2"
   },

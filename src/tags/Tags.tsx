@@ -8,6 +8,7 @@ import {
   Modal,
   ModalPanel,
   Button,
+  PageHeader,
 } from '../components'
 import { Tag } from './tag'
 import TagForm from './TagForm'
@@ -57,14 +58,16 @@ export default function Tags(): JSX.Element {
 
   return (
     <div>
-      <H1>
-        Tags{' '}
-        <span class="text-base">
-          <Button primary onclick={showCreate}>
-            Create
-          </Button>
-        </span>
-      </H1>
+      <PageHeader
+        title="Tags"
+        action={
+          <span class="text-base">
+            <Button primary onclick={showCreate}>
+              Create
+            </Button>
+          </span>
+        }
+      />
 
       <Show when={showModal() && selectedTag()}>
         <Modal onClose={close}>

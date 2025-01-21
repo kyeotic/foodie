@@ -13,6 +13,7 @@ export function buttonStyle(
     danger: false,
     small: false,
   },
+  ...classes: string[]
 ): string {
   return classnames(
     'text-white font-bold rounded',
@@ -22,6 +23,7 @@ export function buttonStyle(
       : props.primary
         ? 'bg-green-600 hover:bg-blue-700'
         : 'bg-slate-400 hover:bg-slate-700',
+    ...classes,
   )
 }
 

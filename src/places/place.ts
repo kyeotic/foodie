@@ -5,16 +5,6 @@ export interface GoogleMapLocation {
   lng: number
 }
 
-export interface SerializablePlace {
-  id: string
-  name: string
-  cityId: string
-  teamId: string
-  address: string
-  googleMapsPlace?: GoogleMapPlace
-  tags: string[]
-}
-
 export interface Place {
   id: string
   name: string
@@ -24,6 +14,8 @@ export interface Place {
   tags: string[]
   googleMapsPlace?: GoogleMapPlace
 }
+
+export type SerializablePlace = Place
 
 export interface GoogleMapPlace {
   id: string
