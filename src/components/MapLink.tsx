@@ -1,5 +1,6 @@
 import { A } from '@solidjs/router'
 import { JSX, mergeProps } from 'solid-js'
+import { bodyStyle } from './Typography/font'
 
 const appleMapBase = 'https://maps.apple.com/'
 const googleMapBase = 'https://google.com/maps/search/'
@@ -25,5 +26,9 @@ export default function MapLink(props: {
     }
     return query.toString()
   }
-  return <A href={`${url()}?${params()}`}>{props.label ?? 'Open in Maps'}</A>
+  return (
+    <A href={`${url()}?${params()}`} class={bodyStyle()}>
+      {props.label ?? 'Open in Maps'}
+    </A>
+  )
 }

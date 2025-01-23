@@ -1,5 +1,6 @@
 import { A } from '@solidjs/router'
 import { CITIES, TAGS, TEAMS, USER_SECURITY, UTIL } from './routes'
+import { ThemeToggle } from '../components'
 
 export default function NavBar() {
   const navLinkClass = 'flex gap-2 justify-center items-center'
@@ -7,10 +8,10 @@ export default function NavBar() {
   return (
     <nav
       class={`
-      px-8 flex-none h-12
-      flex gap-1 w-full justify-between items-center
-      text-white drop-shadow-md
-      bg-gradient-to-r from-zinc-800 to-green-500 py-1
+        flex flex-none gap-1 w-full justify-between items-center 
+      px-8  h-12
+      text-white drop-shadow-md py-1
+      bg-green-500 dark:bg-green-950
     `}
     >
       <div class="flex gap-4">
@@ -40,6 +41,7 @@ export default function NavBar() {
       </div>
 
       <div class="flex gap-4">
+        <ThemeToggle />
         {/* <A href={UTIL}>
           <span class="flex-0 font-bold">Util</span>
         </A> */}

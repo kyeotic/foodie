@@ -1,8 +1,8 @@
 import { Show, mergeProps, splitProps, For, type JSX } from 'solid-js'
 import { createFormControl, type IFormControl } from 'solid-forms'
-import classnames from 'classnames'
 
 import Label from '../Label/Label'
+import { default as Input } from '../TextInput/TextInput'
 
 export default function TextInput(
   props: JSX.InputHTMLAttributes<HTMLInputElement> & {
@@ -32,8 +32,9 @@ export default function TextInput(
           {local.label}
         </Label>
       </Show>
-      <input
+      <Input
         {...rest}
+        id={local.id}
         type={local.type}
         value={local.control.value}
         oninput={(e) => {
@@ -41,10 +42,7 @@ export default function TextInput(
         }}
         onblur={() => local.control.markTouched(true)}
         required={local.control.isRequired}
-        class={classnames(
-          local.class,
-          'shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline',
-        )}
+        class={local.class}
       />
       <Show when={local.control.isTouched && !local.control.isValid}>
         <For each={Object.values(local.control.errors!)}>

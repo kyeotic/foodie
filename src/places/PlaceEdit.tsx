@@ -19,6 +19,7 @@ import {
   Modal,
   ModalPanel,
   PageLoader,
+  Text,
 } from '../components'
 import Error404 from '../components/Error404'
 import { GoogleMapPlace, Place } from './place'
@@ -124,15 +125,15 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
 
       <PlaceSelect onChange={(p) => updatePlace(p)} />
       {props.place.googleMapsPlace!! && (
-        <>
-          <span class="block">
+        <div class="mb-4 mt-2">
+          <Text class="block">
             {props.place.googleMapsPlace?.formattedAddress}
-          </span>
+          </Text>
           <MapLink
             google
             address={props.place.googleMapsPlace?.formattedAddress!}
           />
-        </>
+        </div>
       )}
       <RatingControl control={rating} label="Rating" />
       <TagSelect

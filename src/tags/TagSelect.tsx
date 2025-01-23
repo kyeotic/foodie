@@ -25,8 +25,11 @@ export default function TagSelect(props: {
           {(tag) => {
             return (
               <div
-                class="flex gap-2 items-center border-solid border-2 p-2 rounded-lg shadow-lg cursor-pointer"
+                class="flex gap-2 items-center border-solid border-2 p-2 rounded-lg shadow-lg"
                 style={{ 'border-color': tag.color }}
+                // onclick={() =>
+                //   toggle(tag.id, !(props.selected?.includes(tag.id) ?? false))
+                // }
               >
                 <Swatch color={tag.color} />
                 {/* <span class="text-l">{tag.name}</span> */}

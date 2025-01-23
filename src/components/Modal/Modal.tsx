@@ -1,5 +1,6 @@
 import { Show, type JSX, type ParentProps } from 'solid-js'
 import { Portal } from 'solid-js/web'
+import { bgStyle } from '../color'
 
 export const MODAL_ROOT_ID = 'modal-root'
 
@@ -36,7 +37,7 @@ export default function Modal(
           <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
             <div
               onclick={stopBubble}
-              class="relative transform  rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg"
+              class={`relative transform rounded-lg ${bgStyle()} text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg`}
             >
               <Show when={props.onClose}>
                 <div class="absolute top-0 right-0 pt-4 pr-4">
@@ -57,7 +58,7 @@ export default function Modal(
 
 export function ModalPanel(props: ParentProps): JSX.Element {
   return (
-    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+    <div class={`${bgStyle()} px-4 pb-4 pt-5 sm:p-6 sm:pb-4`}>
       {props.children}
       {/* <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
       <div class="sm:flex sm:items-start">

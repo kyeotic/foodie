@@ -2,6 +2,7 @@ import { JSX, Show, createSignal, onMount } from 'solid-js'
 import { MapContext, useMaps } from './api'
 import { unwrap } from 'solid-js/store'
 import { GoogleMapPlace } from '../../places/place'
+import { bodyStyle } from '../Typography/font'
 
 export default function PlaceSelect(props: {
   value?: string
@@ -23,7 +24,7 @@ export function PlaceSelectInner(props: {
   value?: string
   onChange: (val: GoogleMapPlace) => void
 }): JSX.Element {
-  const cardRef = <div class="text-xl"></div>
+  const cardRef = <div class="text-xl dark:border-white"></div>
   onMount(() => {
     // const map = new props.ctx.maps!.Map(mount as HTMLElement, {
     //   zoom: 12,
@@ -36,6 +37,7 @@ export function PlaceSelectInner(props: {
     //@ts-ignore
     const placeAutocomplete = new props.ctx.places!.PlaceAutocompleteElement()
     placeAutocomplete.id = 'place-autocomplete-input'
+    console.log('pl', placeAutocomplete)
 
     const card = cardRef as HTMLElement
 
@@ -67,7 +69,7 @@ export function PlaceSelectInner(props: {
     })
   })
 
-  return <div class=" mt-4">{cardRef}</div>
+  return <div class={`${bodyStyle('mt-4')}`}>{cardRef}</div>
 }
 
 export function PlaceSelectInnerMap(props: {

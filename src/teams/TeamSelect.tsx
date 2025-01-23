@@ -56,6 +56,7 @@ export default function TeamSelect(
         <Label for={local.id}>{local.label}</Label>
       </Show>
       <Select
+        class="bg-gray-50 dark:bg-gray-700 dark:border-gray-600"
         onChange={(option: Team) => {
           props.control.setValue(option.id)
         }}

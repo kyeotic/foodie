@@ -27,7 +27,7 @@ function Star(props: { fill: boolean; onClick: () => void }): JSX.Element {
     <svg
       onClick={props.onClick}
       class={classnames(
-        'w-4 h-4 ms-1',
+        'w-5 h-5 ms-1',
         props.fill ? 'text-yellow-300' : 'text-gray-300 dark:text-gray-500',
         { 'cursor-pointer': props.onClick !== noop },
       )}

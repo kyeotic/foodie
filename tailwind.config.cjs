@@ -6,6 +6,7 @@ module.exports = {
   ],
   safelist: [{ pattern: /grid-cols-.+/ }],
   darkMode: 'class',
+  // darkMode: 'media',
   theme: {
     extend: {},
   },

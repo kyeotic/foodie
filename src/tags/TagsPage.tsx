@@ -9,6 +9,7 @@ import {
   ModalPanel,
   Button,
   PageHeader,
+  Text,
 } from '../components'
 import { Tag } from './tag'
 import TagForm from './TagForm'
@@ -104,7 +105,7 @@ export default function TagsPage(): JSX.Element {
                     onclick={[select, tag]}
                   >
                     <Swatch color={tag.color} />
-                    <span class="text-l">{tag.name}</span>
+                    <Text class="text-l">{tag.name}</Text>
                   </div>
                 )
               }}
