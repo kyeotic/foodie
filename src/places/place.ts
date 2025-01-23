@@ -12,24 +12,15 @@ export interface Place {
   teamId: string
   address: string
   tags: string[]
+  rating: number
   googleMapsPlace?: GoogleMapPlace
 }
-
-export type SerializablePlace = Place
 
 export interface GoogleMapPlace {
   id: string
   displayName: string
   formattedAddress: string
   location: GoogleMapLocation
-}
-
-export function serialize(place: Place): SerializablePlace {
-  return { ...place }
-}
-
-export function deserialize(json: SerializablePlace): Place {
-  return { ...json }
 }
 
 export function init(
@@ -41,6 +32,7 @@ export function init(
     cityId: place.cityId,
     teamId: place.teamId,
     address: place.address ?? '',
+    rating: place.rating ?? 0,
     tags: [],
     googleMapsPlace: place.googleMapsPlace,
   }

@@ -69,7 +69,9 @@ export class TagStore {
   }
 
   namesById(ids: string[]): string[] {
-    return ids.map((id) => this.store.tags.get(id)!.name)
+    return ids
+      .map((id) => this.store.tags.get(id)?.name ?? '')
+      .filter((n) => !!n)
   }
 
   getTeamTags(teamId: string): Tag[] {

@@ -1,12 +1,14 @@
 import { useNavigate, useParams } from '@solidjs/router'
 import {
   batch,
+  createEffect,
   createMemo,
   createSignal,
   JSX,
   Match,
   Show,
   Switch,
+  untrack,
 } from 'solid-js'
 import { useStores } from '../db/store'
 import {
@@ -26,6 +28,7 @@ import { nonEmpty } from '../components/Forms/validators'
 import { TextInput } from '../components/Forms'
 import TagSelect from '../tags/TagSelect'
 import PlaceSelect from '../components/Maps/PlaceSelect'
+import RatingControl from '../components/Forms/Rating'
 
 export default function PlaceEditPage(): JSX.Element {
   const params = useParams()
@@ -34,7 +37,6 @@ export default function PlaceEditPage(): JSX.Element {
   const place = createMemo(() => {
     // get by id or name, to support clean urls
     const name = decodeURI(params.id)
-    console.log('place id', name)
     return store.get(name) ?? store.getByName(name)
   })
 
@@ -60,6 +62,9 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
   const [showName, setShowName] = createSignal<boolean>(false)
   const name = createFormControl(props.place.name, {
     validators: [nonEmpty],
+  })
+  const rating = createFormControl(props.place.rating, {
+    validators: [],
   })
 
   function updateName(e: Event) {
@@ -89,6 +94,12 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
     store.update({ ...props.place, googleMapsPlace: place })
   }
 
+  createEffect(() => {
+    const newRating = rating.value
+    console.log('new rating', rating.value)
+    untrack(() => store.update({ ...props.place, rating: newRating }))
+  })
+
   return (
     <div class="p-8">
       <H1 class="flex align-center">
@@ -111,13 +122,6 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
         </Modal>
       </Show>
 
-      <H2>Tags</H2>
-      <TagSelect
-        teamId={props.place.teamId}
-        selected={props.place.tags}
-        onChange={updateTags}
-      />
-
       <PlaceSelect onChange={(p) => updatePlace(p)} />
       {props.place.googleMapsPlace!! && (
         <>
@@ -130,6 +134,12 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
           />
         </>
       )}
+      <RatingControl control={rating} label="Rating" />
+      <TagSelect
+        teamId={props.place.teamId}
+        selected={props.place.tags}
+        onChange={updateTags}
+      />
     </div>
   )
 }

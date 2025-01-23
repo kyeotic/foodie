@@ -1,8 +1,8 @@
 import { AuthSession } from '@supabase/supabase-js'
 
 import { type AppSupabaseClient } from '../auth/supabase'
-import { Database, Json } from '../db/schema'
-import { assertSingle, BaseDb } from '../db/baseDb'
+import { Database } from '../db/schema'
+import { assertSingle } from '../db/baseDb'
 
 const PAGE_SIZE = 20
 const TABLE = 'users'

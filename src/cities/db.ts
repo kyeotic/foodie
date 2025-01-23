@@ -2,7 +2,7 @@ import { AuthSession } from '@supabase/supabase-js'
 
 import { type AppSupabaseClient } from '../auth/supabase'
 import { Database, Json } from '../db/schema'
-import { deserialize, SerializableCity, serialize, type City } from './city'
+import { type City } from './city'
 import { BaseDb } from '../db/baseDb'
 
 const PAGE_SIZE = 20
@@ -12,13 +12,7 @@ type TableName = typeof TABLE
 type Table = Database['public']['Tables'][TableName]
 type TableRow = Table['Row']
 
-export class CityDb extends BaseDb<
-  City,
-  SerializableCity,
-  TableName,
-  Table,
-  TableRow
-> {
+export class CityDb extends BaseDb<City, TableName, Table, TableRow> {
   constructor(config: {
     supabase: AppSupabaseClient
     auth: AuthSession
@@ -37,13 +31,5 @@ export class CityDb extends BaseDb<
       team_id: city.teamId,
       data: city as unknown as Json,
     })
-  }
-
-  protected fromDb(row: TableRow): City {
-    return deserialize({ id: row.id, ...(row.data as any) })
-  }
-
-  protected toDataJson(item: City): Json {
-    return serialize(item) as unknown as Json
   }
 }

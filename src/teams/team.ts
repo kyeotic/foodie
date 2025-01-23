@@ -7,12 +7,6 @@ export interface Team {
   ownerUsername?: string
 }
 
-export interface SerializableTeam {
-  id: string
-  name: string
-  ownerId: string
-}
-
 export interface TeamMember {
   teamId: string
   teamName: string

@@ -20,7 +20,7 @@ export default function TagSelect(props: {
       <Show when={!store.tags.length}>
         <span class="mt-4">No Tags</span>
       </Show>
-      <div class="grid grid-flow-col auto-cols-max gap-4 mt-4">
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(10em,_1fr))] gap-4 mt-4 w-full">
         <For each={store.tags}>
           {(tag) => {
             return (

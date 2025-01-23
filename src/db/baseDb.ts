@@ -12,10 +12,9 @@ const DEFAULT_PAGE_SIZE = 50
 
 export abstract class BaseDb<
   Type extends { id: string },
-  SerialType,
   TableName extends TableNames,
   Table extends Database['public']['Tables'][TableName],
-  TableRow extends Table['Row'],
+  TableRow extends Table['Row'] & { id: string; data: Json },
 > {
   protected supabase: AppSupabaseClient
   protected auth: AuthSession
@@ -95,8 +94,13 @@ export abstract class BaseDb<
     if (props.error) throw props.error
   }
 
-  protected abstract fromDb(row: TableRow): Type
-  protected abstract toDataJson(item: Type): Json
+  protected fromDb(row: TableRow): Type {
+    return { id: row.id, ...(row.data as any) }
+  }
+
+  protected toDataJson(item: Type): Json {
+    return toDataJson(item)
+  }
 }
 
 export function assertSingle<T>(data: T[], type = 'Select') {
@@ -104,4 +108,8 @@ export function assertSingle<T>(data: T[], type = 'Select') {
     console.error(`${type} bad result`, data)
     throw new Error(`Period ${type} failed`)
   }
+}
+
+export function toDataJson(item: any): Json {
+  return { ...item } as unknown as Json
 }

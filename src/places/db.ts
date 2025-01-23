@@ -1,13 +1,8 @@
 import { AuthSession } from '@supabase/supabase-js'
 
 import { type AppSupabaseClient } from '../auth/supabase'
-import { Database, Json } from '../db/schema'
-import {
-  deserialize,
-  serialize,
-  type Place,
-  type SerializablePlace,
-} from './place'
+import { Database } from '../db/schema'
+import { type Place } from './place'
 import { BaseDb } from '../db/baseDb'
 
 const PAGE_SIZE = 20
@@ -17,13 +12,7 @@ type TableName = typeof TABLE
 type Table = Database['public']['Tables'][TableName]
 type TableRow = Table['Row']
 
-export class PlaceDb extends BaseDb<
-  Place,
-  SerializablePlace,
-  TableName,
-  Table,
-  TableRow
-> {
+export class PlaceDb extends BaseDb<Place, TableName, Table, TableRow> {
   constructor(config: {
     supabase: AppSupabaseClient
     auth: AuthSession
@@ -42,15 +31,7 @@ export class PlaceDb extends BaseDb<
       name: place.name,
       team_id: place.teamId,
       city_id: place.cityId,
-      data: place as unknown as Json,
+      data: this.toDataJson(place),
     })
-  }
-
-  protected fromDb(row: TableRow): Place {
-    return deserialize({ id: row.id, ...(row.data as any) })
-  }
-
-  protected toDataJson(item: Place): Json {
-    return serialize(item) as unknown as Json
   }
 }

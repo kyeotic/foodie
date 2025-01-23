@@ -12,7 +12,7 @@ type TableName = typeof TABLE
 type Table = Database['public']['Tables'][TableName]
 type TableRow = Table['Row']
 
-export class TagDb extends BaseDb<Tag, Tag, TableName, Table, TableRow> {
+export class TagDb extends BaseDb<Tag, TableName, Table, TableRow> {
   constructor(config: {
     supabase: AppSupabaseClient
     auth: AuthSession
@@ -31,13 +31,5 @@ export class TagDb extends BaseDb<Tag, Tag, TableName, Table, TableRow> {
       team_id: tag.teamId,
       data: tag as unknown as Json,
     })
-  }
-
-  protected fromDb(row: TableRow): Tag {
-    return row.data as unknown as Tag
-  }
-
-  protected toDataJson(item: Tag): Json {
-    return item as unknown as Json
   }
 }

@@ -2,7 +2,7 @@ import { AuthSession } from '@supabase/supabase-js'
 
 import { type AppSupabaseClient } from '../auth/supabase'
 import { Database, Json } from '../db/schema'
-import { SerializableTeam, type Team, type TeamMember, init } from './team'
+import { type Team, type TeamMember, init } from './team'
 import { da } from 'date-fns/locale'
 
 const PAGE_SIZE = 100
@@ -160,7 +160,7 @@ export class TeamDb {
   }
 }
 
-export function serializeTeam(team: Team): SerializableTeam {
+export function serializeTeam(team: Team): Team {
   return {
     id: team.id,
     name: team.name,

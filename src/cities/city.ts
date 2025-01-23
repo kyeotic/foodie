@@ -1,22 +1,12 @@
 import { urlNanoid } from '../db/store'
 
-export interface SerializableCity {
+export interface City {
   id: string
   name: string
   state: string
   shortName: string
   teamId: string
   // gps: something
-}
-
-export type City = SerializableCity
-
-export function serialize(city: City): SerializableCity {
-  return { ...city }
-}
-
-export function deserialize(json: SerializableCity): City {
-  return { ...json }
 }
 
 export function init(

@@ -1,20 +1,12 @@
-import { For, JSX, Show } from 'solid-js'
+import { JSX, Show } from 'solid-js'
 import { useStores } from '../db/store'
 import { A } from '@solidjs/router'
-import {
-  H1,
-  buttonStyle,
-  PageLoader,
-  LabelItem,
-  H2,
-  Button,
-  Table,
-  PageHeader,
-} from '../components'
+import { PageLoader, Table, PageHeader, Rating } from '../components'
 import { PLACE, PLACES_NEW } from '../root/routes'
+import Tags from '../tags/Tags'
 
-export default function Places(): JSX.Element {
-  const { places: store, tags } = useStores()
+export default function PlacesPage(): JSX.Element {
+  const { places: store } = useStores()
 
   return (
     <div>
@@ -27,7 +19,7 @@ export default function Places(): JSX.Element {
           </Show>
           <Table
             data={store.places}
-            columns={['Name', 'Tags']}
+            columns={['Name', 'Rating', 'Tags']}
             row={(p) => (
               <>
                 <th
@@ -40,7 +32,12 @@ export default function Places(): JSX.Element {
                 </th>
                 <td>
                   <span class="block px-6 py-4">
-                    {tags.namesById(p.tags).join(', ')}
+                    <Rating value={p.rating} />
+                  </span>
+                </td>
+                <td>
+                  <span class="block px-6 py-4">
+                    <Tags ids={p.tags} />
                   </span>
                 </td>
               </>
