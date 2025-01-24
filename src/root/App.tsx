@@ -19,7 +19,7 @@ function App(props: ParentProps): JSX.Element {
       <div class="w-full flex flex-col min-h-screen max-h-screen">
         <NavBar />
         {/* The z-1 and relative classes here are used to allow the nav bar to sit in its own stacking context, above the app body */}
-        <main class="w-full max-h-full p-4 flex-grow overflow-scroll flex flex-col z-1 relative">
+        <main class="w-full max-h-full p-4 grow overflow-scroll flex flex-col z-1 relative">
           <Auth>
             <DbProvider>
               <StoresProvider>

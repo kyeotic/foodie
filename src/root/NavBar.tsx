@@ -15,9 +15,8 @@ const navLinkClass = 'flex gap-2 justify-center items-center'
 const navActiveClass = 'text-emerald-800 dark:text-emerald-300'
 
 const menuLinkClass =
-  'block py-2 px-3 border-b border-gray-100 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:p-0 dark:hover:bg-gray-700 md:dark:hover:bg-transparent dark:border-gray-700'
-const menuActiveClass =
-  'dark:hover:bg-gray-700 md:dark:hover:bg-transparent dark:border-gray-700'
+  'block py-2 px-3 border-b border-gray-100md:border-0 md:p-0 dark:border-gray-700'
+const menuActiveClass = 'text-emerald-400 dark:text-emerald-300'
 
 export default function NavBar() {
   const [isMenuOpen, setMenuOpen] = createSignal(false)
@@ -72,7 +71,7 @@ export default function NavBar() {
           <button
             data-collapse-toggle="mega-menu"
             type="button"
-            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden focus:outline-hidden focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:focus:ring-gray-600"
             aria-controls="mega-menu"
             aria-expanded="false"
             onclick={toggleMenu}
@@ -101,14 +100,14 @@ export default function NavBar() {
         id="mega-menu"
         onclick={() => setMenuOpen(false)}
         class={classnames(
-          'items-center justify-between w-full min-w-screen flex order-1 bg-sky-500',
+          'items-center justify-between w-full min-w-screen flex order-1 bg-green-700',
           { hidden: !isMenuOpen() },
         )}
       >
-        <ul class="flex flex-col mt-4 font-medium flex-row mt-0 w-full">
+        <ul class="flex flex-col font-medium mt-0 w-full">
           <For each={navLinks}>
             {(link) => (
-              <li>
+              <li class="hover:bg-green-800">
                 <A
                   href={link.href}
                   class={menuLinkClass}
