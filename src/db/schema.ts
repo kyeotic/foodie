@@ -252,7 +252,7 @@ export type Database = {
       }
       lookup_user_id: {
         Args: {
-          username: string
+          name: string
         }
         Returns: string
       }

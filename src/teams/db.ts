@@ -112,7 +112,7 @@ export class TeamDb {
     const { data: lookup, error: lookError } = await this.supabase.rpc(
       'lookup_user_id',
       {
-        username,
+        name: username,
       },
     )
     if (lookError) throw lookError
