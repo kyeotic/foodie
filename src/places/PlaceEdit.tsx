@@ -24,7 +24,7 @@ import {
 import Error404 from '../components/Error404'
 import { GoogleMapPlace, Place } from './place'
 import { createFormControl } from 'solid-forms'
-import { PLACE } from '../root/routes'
+import { PLACE, PLACES } from '../root/routes'
 import { nonEmpty } from '../components/Forms/validators'
 import { TextInput } from '../components/Forms'
 import TagSelect from '../tags/TagSelect'
@@ -101,6 +101,12 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
     untrack(() => store.update({ ...props.place, rating: newRating }))
   })
 
+  function deletePlace() {
+    store.delete(props.place.id).then(() => {
+      navigate(PLACES)
+    })
+  }
+
   return (
     <div class="p-8">
       <H1 class="flex align-center">
@@ -141,6 +147,10 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
         selected={props.place.tags}
         onChange={updateTags}
       />
+
+      <Button danger onclick={deletePlace} class="mt-4">
+        Delete
+      </Button>
     </div>
   )
 }

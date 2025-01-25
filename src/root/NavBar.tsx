@@ -100,7 +100,7 @@ export default function NavBar() {
         id="mega-menu"
         onclick={() => setMenuOpen(false)}
         class={classnames(
-          'items-center justify-between w-full min-w-screen flex order-1 bg-green-700',
+          'items-center justify-between w-full min-w-screen flex order-1 bg-green-700 sm:hidden',
           { hidden: !isMenuOpen() },
         )}
       >
