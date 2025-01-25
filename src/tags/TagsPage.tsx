@@ -95,7 +95,7 @@ export default function TagsPage(): JSX.Element {
           <Show when={!store.tags.length}>
             <span class="mt-4">No Tags</span>
           </Show>
-          <div class="grid grid-flow-col auto-cols-max gap-4 mt-4">
+          <div class="grid grid-cols-[repeat(auto-fit,minmax(8em,1fr))] w-full gap-4 mt-4">
             <For each={store.tags}>
               {(tag) => {
                 return (
