@@ -24,15 +24,18 @@ export default function TeamEditPage(): JSX.Element {
   const { teams: store } = useStores()
 
   createEffect(() => {
+    // console.log('team loading', store.isLoading, params.id)
     if (store.isLoading) return
     store.setTeam(params.id)
   })
 
   const team = store.selectedTeam
 
+  const isLoading = createMemo(() => store.isLoading || team.loading)
+
   return (
     <Switch>
-      <Match when={store.isLoading}>
+      <Match when={isLoading()}>
         <PageLoader />
       </Match>
       <Match when={!team() && !team.loading}>
@@ -82,6 +85,9 @@ export function TeamEdit(props: { team: TeamWithMembers }): JSX.Element {
         <Button onclick={() => setShowName(true)} class="text-sm ml-4">
           <i class="fa-solid fa-edit" />
         </Button>
+        <Button onclick={() => setShowMember(true)} class="text-sm ml-4">
+          <i class="fa-solid fa-add" />
+        </Button>
       </H1>
 
       <Show when={showName()}>
@@ -110,12 +116,6 @@ export function TeamEdit(props: { team: TeamWithMembers }): JSX.Element {
         </Modal>
       </Show>
 
-      <H2>
-        Members{' '}
-        <Button onclick={() => setShowMember(true)} class="text-sm ml-4">
-          <i class="fa-solid fa-add" />
-        </Button>
-      </H2>
       <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
         <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
           <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">

@@ -70,6 +70,7 @@ export class TeamStore {
   }
 
   async setTeam(teamId: string): Promise<void> {
+    if (teamId === this.selectedTeamId[0]()) return
     const [, { mutate }] = this.store.selectedTeam
     // Clear the current team to ensure it isn't shown as the new team
     mutate(null)
