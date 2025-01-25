@@ -4,15 +4,17 @@ import { Swatch, Toggle } from '../components'
 import { without } from 'lodash'
 
 export default function TagSelect(props: {
-  teamId: string
+  // teamId: string
   selected?: string[]
-  onChange: (tags: string[]) => void
+  onChange?: (tags: string[]) => void
 }): JSX.Element {
   const { tags: store } = useStores()
 
   function toggle(tagId: string, checked: boolean) {
     const selected = props.selected ?? []
-    props.onChange(checked ? selected?.concat(tagId) : without(selected, tagId))
+    props.onChange?.(
+      checked ? selected?.concat(tagId) : without(selected, tagId),
+    )
   }
 
   return (

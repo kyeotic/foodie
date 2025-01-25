@@ -142,11 +142,7 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
         </div>
       )}
       <RatingControl control={rating} label="Rating" />
-      <TagSelect
-        teamId={props.place.teamId}
-        selected={props.place.tags}
-        onChange={updateTags}
-      />
+      <TagSelect selected={props.place.tags} onChange={updateTags} />
 
       <Button danger onclick={deletePlace} class="mt-4">
         Delete
