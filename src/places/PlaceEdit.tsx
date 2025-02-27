@@ -87,12 +87,11 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
     })
   }
 
-  function updateTags(newTags: string[]) {
-    store.update({ ...props.place, tags: newTags })
-  }
-
-  function updatePlace(place: GoogleMapPlace) {
-    store.update({ ...props.place, googleMapsPlace: place })
+  function update<Field extends keyof Place, Val extends Place[Field]>(
+    field: Field,
+    value: Val,
+  ) {
+    store.update({ ...props.place, [field]: value })
   }
 
   createEffect(() => {
@@ -129,20 +128,21 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
         </Modal>
       </Show>
 
-      <PlaceSelect onChange={(p) => updatePlace(p)} />
+      <PlaceSelect onChange={(p) => update('googleMapsPlace', p)} />
       {props.place.googleMapsPlace!! && (
         <div class="mb-4 mt-2">
-          <Text class="block">
-            {props.place.googleMapsPlace?.formattedAddress}
-          </Text>
           <MapLink
             google
+            label={props.place.googleMapsPlace?.formattedAddress}
             address={props.place.googleMapsPlace?.formattedAddress!}
           />
         </div>
       )}
       <RatingControl control={rating} label="Rating" />
-      <TagSelect selected={props.place.tags} onChange={updateTags} />
+      <TagSelect
+        selected={props.place.tags}
+        onChange={(t) => update('tags', t)}
+      />
 
       <Button danger onclick={deletePlace} class="mt-4">
         Delete

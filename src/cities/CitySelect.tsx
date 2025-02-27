@@ -16,8 +16,9 @@ export function createCityControl(
 
 export default function CitySelect(
   props: JSX.InputHTMLAttributes<HTMLInputElement> & {
-    label?: string
+    label?: string | null
     control: IFormControl<string | null>
+    class?: string
   },
 ): JSX.Element {
   const { cities: store, users } = useStores()
@@ -34,6 +35,7 @@ export default function CitySelect(
         control: createFormControl(''),
         type: 'text',
         label: 'City',
+        class: 'mb-2',
       },
       props,
     ),
@@ -51,7 +53,7 @@ export default function CitySelect(
   })
 
   return (
-    <div class="mb-2">
+    <div class={local.class}>
       <Show when={local.label}>
         <Label for={local.id}>{local.label}</Label>
       </Show>

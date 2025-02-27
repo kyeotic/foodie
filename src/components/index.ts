@@ -1,4 +1,5 @@
 export { default as Button, buttonStyle } from './Button/Button'
+export { default as IconButton, iconButtonStyle } from './Button/IconButton'
 export { default as TextInput } from './TextInput/TextInput'
 export { default as Label } from './Label/Label'
 export { default as LabelItem } from './Label/LabelItem'

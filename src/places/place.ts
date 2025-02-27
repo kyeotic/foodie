@@ -12,6 +12,7 @@ export interface Place {
   teamId: string
   address: string
   tags: string[]
+  url: string
   rating: number
   googleMapsPlace?: GoogleMapPlace
 }
@@ -32,6 +33,7 @@ export function init(
     cityId: place.cityId,
     teamId: place.teamId,
     address: place.address ?? '',
+    url: place.url ?? '',
     rating: place.rating ?? 0,
     tags: [],
     googleMapsPlace: place.googleMapsPlace,

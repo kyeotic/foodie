@@ -13,19 +13,24 @@ import { PLACE, PLACES_NEW } from '../root/routes'
 import Tags from '../tags/Tags'
 import TagSelect from '../tags/TagSelect'
 import { difference } from 'lodash'
+import { createFormControl, createFormGroup } from 'solid-forms'
+import CitySelect, { createCityControl } from '../cities/CitySelect'
 
 export default function PlacesPage(): JSX.Element {
   const { places: store } = useStores()
-  const [showFilters, setShowFilters] = createSignal(false)
+  const [showFilters, setShowFilters] = createSignal(true)
+  const form = createFormGroup({
+    cityId: createCityControl(),
+    tags: createFormControl([] as string[]),
+  })
   const [filterTags, setTags] = createSignal<string[]>([])
 
-  const places = createMemo(() =>
-    filterTags().length === 0
-      ? store.places
-      : store.places.filter(
-          (p) => difference(filterTags(), p.tags).length === 0,
-        ),
-  )
+  const places = createMemo(() => {
+    const inCity = store.places.filter((p) => p.cityId == form.value.cityId)
+    return filterTags().length === 0
+      ? inCity
+      : inCity.filter((p) => difference(filterTags(), p.tags).length === 0)
+  })
 
   return (
     <div>
@@ -33,6 +38,13 @@ export default function PlacesPage(): JSX.Element {
         title="Places"
         action={
           <div class="flex gap-4">
+            <div class="self-center">
+              <CitySelect
+                control={form.controls.cityId}
+                label={null}
+                class=" "
+              />
+            </div>
             <Button onclick={() => setShowFilters(!showFilters())}>
               {showFilters() ? 'Hide' : 'Show'} Filters
             </Button>
