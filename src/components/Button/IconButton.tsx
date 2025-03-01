@@ -3,6 +3,7 @@ import classnames from 'classnames'
 
 interface IconButtonProps {
   icon: string
+  small?: boolean
 }
 
 export function iconButtonStyle(
@@ -10,8 +11,9 @@ export function iconButtonStyle(
   ...classes: string[]
 ): string {
   return classnames(
-    'text-white font-bold rounded-sm inline-block',
-    'bg-slate-400 hover:bg-slate-700',
+    'text-white font-bold rounded-sm inline-block cursor-pointer',
+    'hover:bg-slate-700',
+    props.small ? 'py-1 px-2' : 'py-2 px-4',
     ...classes,
   )
 }
@@ -24,7 +26,7 @@ export default function IconButton(
       { type: 'button' as JSX.ButtonHTMLAttributes<HTMLButtonElement>['type'] },
       props,
     ),
-    ['class', 'icon'],
+    ['class', 'icon', 'small'],
   )
   return (
     <button {...rest} class={classnames(local.class, iconButtonStyle(local))}>

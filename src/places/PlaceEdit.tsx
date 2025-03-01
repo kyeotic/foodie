@@ -26,10 +26,11 @@ import { GoogleMapPlace, Place } from './place'
 import { createFormControl } from 'solid-forms'
 import { PLACE, PLACES } from '../root/routes'
 import { nonEmpty } from '../components/Forms/validators'
-import { TextInput } from '../components/Forms'
+import { TextInput, EditableLabel } from '../components/Forms'
 import TagSelect from '../tags/TagSelect'
 import PlaceSelect from '../components/Maps/PlaceSelect'
 import RatingControl from '../components/Forms/Rating'
+import { confirm } from '../util/functions'
 
 export default function PlaceEditPage(): JSX.Element {
   const params = useParams()
@@ -67,6 +68,7 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
   const rating = createFormControl(props.place.rating, {
     validators: [],
   })
+  const url = createFormControl(props.place.url, { validators: [] })
 
   function updateName(e: Event) {
     e.preventDefault()
@@ -91,19 +93,22 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
     field: Field,
     value: Val,
   ) {
-    store.update({ ...props.place, [field]: value })
+    // console.log('updating', field, value)
+    untrack(() => store.update({ ...props.place, [field]: value }))
   }
 
   createEffect(() => {
     const newRating = rating.value
-    console.log('new rating', rating.value)
+    // console.log('new rating', rating.value)
     untrack(() => store.update({ ...props.place, rating: newRating }))
   })
 
   function deletePlace() {
-    store.delete(props.place.id).then(() => {
-      navigate(PLACES)
-    })
+    confirm(`Delete ${props.place.name}?`, () => {
+      store.delete(props.place.id).then(() => {
+        navigate(PLACES)
+      })
+    }).catch((e) => console.error('delete place failed', e))
   }
 
   return (
@@ -138,6 +143,11 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
           />
         </div>
       )}
+      <EditableLabel
+        control={url}
+        label="URL"
+        onUpdate={(v) => update('url', v)}
+      />
       <RatingControl control={rating} label="Rating" />
       <TagSelect
         selected={props.place.tags}

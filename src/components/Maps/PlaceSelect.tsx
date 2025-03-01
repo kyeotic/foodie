@@ -37,7 +37,7 @@ export function PlaceSelectInner(props: {
     //@ts-ignore
     const placeAutocomplete = new props.ctx.places!.PlaceAutocompleteElement()
     placeAutocomplete.id = 'place-autocomplete-input'
-    console.log('pl', placeAutocomplete)
+    // console.log('pl', placeAutocomplete)
 
     const card = cardRef as HTMLElement
 

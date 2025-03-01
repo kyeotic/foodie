@@ -1,5 +1,5 @@
 import { createFormControl, IFormControl } from 'solid-forms'
-import { For, JSX, mergeProps, Show, splitProps } from 'solid-js'
+import { createEffect, For, JSX, mergeProps, Show, splitProps } from 'solid-js'
 import Label from '../Label/Label'
 import Rating from '../Rating'
 let ratingId = 1
@@ -7,6 +7,7 @@ let ratingId = 1
 export default function RatingControl(props: {
   control?: IFormControl<number>
   label?: string
+  onChange?: (val: number) => void
 }): JSX.Element {
   // here we provide a default form control in case the user doesn't supply one
 
@@ -17,6 +18,10 @@ export default function RatingControl(props: {
     ),
     ['control', 'label', 'type', 'id'],
   )
+
+  // createEffect(() => {
+  //   props.onChange?.(local.control.value)
+  // })
 
   return (
     <div

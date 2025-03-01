@@ -3,12 +3,14 @@ import { createFormControl, type IFormControl } from 'solid-forms'
 
 import Label from '../Label/Label'
 import { default as Input } from '../TextInput/TextInput'
+import classnames from 'classnames'
 
 export default function TextInput(
   props: JSX.InputHTMLAttributes<HTMLInputElement> & {
     control?: IFormControl<string>
     label?: string
     labelClass?: string
+    containerClass?: string
   },
 ): JSX.Element {
   // here we provide a default form control in case the user doesn't supply one
@@ -20,7 +22,7 @@ export default function TextInput(
 
   return (
     <div
-      class="mb-2"
+      class={classnames('mb-2', props.containerClass ?? '')}
       classList={{
         'is-invalid': !!local.control.errors,
         'is-touched': local.control.isTouched,
