@@ -11,7 +11,7 @@ export function iconButtonStyle(
   ...classes: string[]
 ): string {
   return classnames(
-    'text-white font-bold rounded-sm inline-block cursor-pointer',
+    'text-white font-bold rounded-sm inline-block cursor-pointer touch-manipulation',
     'hover:bg-slate-700',
     props.small ? 'py-1 px-2' : 'py-2 px-4',
     ...classes,

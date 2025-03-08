@@ -16,7 +16,7 @@ export function buttonStyle(
   ...classes: string[]
 ): string {
   return classnames(
-    'text-white font-bold rounded-sm inline-block',
+    'text-white font-bold rounded-sm inline-block touch-manipulation',
     props.small ? 'py-1 px-2' : 'py-2 px-4',
     props.danger
       ? 'bg-red-400 hover:bg-red-700'
