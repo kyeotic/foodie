@@ -1,2 +1,1 @@
-# foodie
-A restaurant tracker
+# deno-deploy-template
