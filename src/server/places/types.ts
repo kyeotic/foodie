@@ -19,7 +19,7 @@ export const PlaceSchema = z.object({
   teamId: z.string(),
   address: z.string(),
   tags: z.string().array(),
-  url: z.string(),
+  url: z.string().optional(),
   rating: z.number().min(0).max(5),
   googleMapsPlace: GoogleMapPlaceSchema.optional(),
 })

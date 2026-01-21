@@ -16,6 +16,7 @@ import TagSelect from '../tags/TagSelect'
 import { difference } from 'lodash'
 import { createFormControl, createFormGroup } from 'solid-forms'
 import CitySelect, { createCityControl } from '../cities/CitySelect'
+import MapListView from '../components/Maps/MapListView'
 
 export default function PlacesPage(): JSX.Element {
   const { places: store } = useStores()
@@ -66,6 +67,7 @@ export default function PlacesPage(): JSX.Element {
               <TagSelect selected={filterTags()} onChange={setTags} />
             </div>
           </Show>
+          <MapListView places={places()} />
           <Table
             data={places()}
             columns={['Name', 'Rating', 'Tags']}

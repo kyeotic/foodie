@@ -29,6 +29,7 @@ import { nonEmpty } from '../components/Forms/validators'
 import { TextInput, EditableLabel } from '../components/Forms'
 import TagSelect from '../tags/TagSelect'
 import PlaceSelect from '../components/Maps/PlaceSelect'
+import MapView from '../components/Maps/MapView'
 import RatingControl from '../components/Forms/Rating'
 import { confirm } from '../util/functions'
 
@@ -141,6 +142,7 @@ export function PlaceEdit(props: { place: Place }): JSX.Element {
             label={props.place.googleMapsPlace?.formattedAddress}
             address={props.place.googleMapsPlace?.formattedAddress!}
           />
+          <MapView place={props.place.googleMapsPlace} />
         </div>
       )}
       <EditableLabel
