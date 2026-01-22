@@ -14,16 +14,17 @@ import { PLACE, PLACES_NEW } from '../root/routes'
 import Tags from '../tags/Tags'
 import TagSelect from '../tags/TagSelect'
 import { difference } from 'lodash'
-import { createFormControl, createFormGroup } from 'solid-forms'
+import { createFormGroup } from 'solid-forms'
 import CitySelect, { createCityControl } from '../cities/CitySelect'
 import MapListView from '../components/Maps/MapListView'
 
 export default function PlacesPage(): JSX.Element {
   const { places: store } = useStores()
   const [showFilters, setShowFilters] = createSignal(true)
+  const [showMap, setShowMap] = createSignal(false)
+  const [hoveredPlaceId, setHoveredPlaceId] = createSignal<string | null>(null)
   const form = createFormGroup({
     cityId: createCityControl(),
-    tags: createFormControl([] as string[]),
   })
   const [filterTags, setTags] = createSignal<string[]>([])
 
@@ -35,20 +36,19 @@ export default function PlacesPage(): JSX.Element {
   })
 
   return (
-    <div>
+    <div class="h-full flex flex-col overflow-hidden">
       <PageHeader
         title="Places"
         action={
           <div class="flex gap-4">
             <div class="self-center">
-              <CitySelect
-                control={form.controls.cityId}
-                label={null}
-                class=" "
-              />
+              <CitySelect control={form.controls.cityId} label={null} />
             </div>
             <Button onclick={() => setShowFilters(!showFilters())}>
               {showFilters() ? 'Hide' : 'Show'} Filters
+            </Button>
+            <Button onclick={() => setShowMap(!showMap())}>
+              {showMap() ? 'Hide' : 'Show'} Map
             </Button>
             <A href={PLACES_NEW} class={buttonStyle({ primary: true })}>
               New <i class="fa-solid fa-plus" />
@@ -58,42 +58,61 @@ export default function PlacesPage(): JSX.Element {
       />
 
       <Show when={!store.isLoading} fallback={<PageLoader />}>
-        <div>
+        <div class="flex-1 flex flex-col min-h-0 overflow-hidden">
           <Show when={!store.places.length}>
             <span class={bodyStyle('mt-4')}>No Places</span>
           </Show>
           <Show when={showFilters()}>
-            <div class="mb-4">
+            <div class="flex-shrink-0 overflow-y-auto pb-4">
               <TagSelect selected={filterTags()} onChange={setTags} />
             </div>
           </Show>
-          <MapListView places={places()} />
-          <Table
-            data={places()}
-            columns={['Name', 'Rating', 'Tags']}
-            row={(p) => (
-              <>
-                <th
-                  scope="row"
-                  class="font-medium text-gray-900 whitespace-nowrap dark:text-white"
-                >
-                  <A href={PLACE(p.name)} class="block px-6 py-4 ">
-                    {p.name}
-                  </A>
-                </th>
-                <td>
-                  <span class="block px-6 py-4">
-                    <Rating value={p.rating} />
-                  </span>
-                </td>
-                <td>
-                  <span class="block px-6 py-4">
-                    <Tags ids={p.tags} />
-                  </span>
-                </td>
-              </>
-            )}
-          />
+          <div
+            class="flex-1 min-h-0 gap-4 overflow-hidden"
+            style={{
+              display: 'grid',
+              'grid-template-rows': showMap() ? '1fr 1fr' : '1fr',
+            }}
+          >
+            <MapListView
+              places={places()}
+              isOpen={showMap}
+              hoveredPlaceId={hoveredPlaceId}
+              onHoverPlace={setHoveredPlaceId}
+              class="min-h-0 h-full"
+            />
+            <Table
+              class="min-h-0 h-full"
+              data={places()}
+              columns={['Name', 'Rating', 'Tags']}
+              rowId={(p) => p.id}
+              hoveredId={hoveredPlaceId}
+              onHoverRow={setHoveredPlaceId}
+              scrollOnHover
+              row={(p) => (
+                <>
+                  <th
+                    scope="row"
+                    class="font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                  >
+                    <A href={PLACE(p.name)} class="block px-6 py-4 ">
+                      {p.name}
+                    </A>
+                  </th>
+                  <td>
+                    <span class="block px-6 py-4">
+                      <Rating value={p.rating} />
+                    </span>
+                  </td>
+                  <td>
+                    <span class="block px-6 py-4">
+                      <Tags ids={p.tags} />
+                    </span>
+                  </td>
+                </>
+              )}
+            />
+          </div>
         </div>
       </Show>
     </div>
