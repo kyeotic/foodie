@@ -1,6 +1,6 @@
 import z from 'zod'
-import { router, authProcedure } from '../trpc.ts'
-import { TeamSchema } from './types.ts'
+import { router, authProcedure } from '../trpc'
+import { TeamSchema } from './types'
 
 export const teamRouter = router({
   getUserTeams: authProcedure.query(async ({ ctx }) => {

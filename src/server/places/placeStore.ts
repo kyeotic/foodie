@@ -1,71 +1,69 @@
-import {
-  listAllValues,
-  associativeIndex,
-  singularIndex,
-  makeSet,
-  batchGet,
-} from '@kyeotic/server/kv'
-import { Place } from './types.ts'
+import { makeKey, listAllValues, batchGet, kvPut } from '../util/kv'
+import { Place } from './types'
 
 interface CityPlace {
   cityId: string
   placeId: string
 }
 
-const PLACES = makeSet('PLACES')
-const TAGS = makeSet('PLACE_TAGS')
-const CITY_PLACES = makeSet('CITY_PLACES')
-
-const tagIndex = associativeIndex(
-  // Key by tag FIRST so that we can use the index to find all places for a tag
-  (place: Place, tag: string) => TAGS(tag, place.id),
-  (place: Place) => place.tags,
-  (place: Place) => ({ placeId: place.id }),
-)
-
-const cityIndex = singularIndex(
-  (place: Place) => CITY_PLACES(place.cityId, place.id),
-  (place: Place) => place.cityId,
-  (place: Place) => ({ placeId: place.id }),
-)
+interface PlaceTagRef {
+  placeId: string
+}
 
 export default class PlaceStore {
-  constructor(private readonly kv: Deno.Kv) {}
+  constructor(private readonly kv: KVNamespace) {}
 
   async get(teamId: string, placeId: string): Promise<Place | null> {
-    return (await this.kv.get<Place>(PLACES(teamId, placeId)))?.value
+    return await this.kv.get<Place>(makeKey('PLACES', teamId, placeId), 'json')
   }
 
   async getByTeam(teamId: string): Promise<Place[]> {
-    return await listAllValues(this.kv, PLACES(teamId))
+    return await listAllValues<Place>(this.kv, makeKey('PLACES', teamId) + ':')
   }
 
   async getForCity(teamId: string, cityId: string): Promise<Place[]> {
-    const refs = await listAllValues<CityPlace>(this.kv, CITY_PLACES(cityId))
-    const places = await batchGet<Place>(
+    const refs = await listAllValues<CityPlace>(this.kv, makeKey('CITY_PLACES', cityId) + ':')
+    return await batchGet<Place>(
       this.kv,
-      refs.map((r) => PLACES(teamId, r.placeId)),
+      refs.map((r) => makeKey('PLACES', teamId, r.placeId)),
     )
-    return places
   }
 
   async put(place: Place): Promise<Place> {
-    const existing = await this.kv.get<Place>(PLACES(place.teamId, place.id))
+    const existing = await this.get(place.teamId, place.id)
 
-    const txn = this.kv
-      .atomic()
-      .check(existing)
-      .set(PLACES(place.teamId, place.id), place)
+    await kvPut(this.kv, makeKey('PLACES', place.teamId, place.id), place)
 
-    cityIndex(txn, place, existing?.value)
-    tagIndex(txn, place, existing?.value)
+    // update city index
+    const oldCityId = existing?.cityId ?? null
+    if (oldCityId && oldCityId !== place.cityId) {
+      await this.kv.delete(makeKey('CITY_PLACES', oldCityId, place.id))
+    }
+    if (place.cityId) {
+      await kvPut<CityPlace>(this.kv, makeKey('CITY_PLACES', place.cityId, place.id), {
+        cityId: place.cityId,
+        placeId: place.id,
+      })
+    }
 
-    await txn.commit()
+    // update tag index: remove stale, add new
+    const oldTags = existing?.tags ?? []
+    const newTags = place.tags ?? []
+    for (const tag of oldTags) {
+      if (!newTags.includes(tag)) {
+        await this.kv.delete(makeKey('PLACE_TAGS', tag, place.id))
+      }
+    }
+    for (const tag of newTags) {
+      if (!oldTags.includes(tag)) {
+        await kvPut<PlaceTagRef>(this.kv, makeKey('PLACE_TAGS', tag, place.id), { placeId: place.id })
+      }
+    }
 
     return place
   }
 
   async delete(teamId: string, placeId: string): Promise<void> {
-    await this.kv.delete(PLACES(teamId, placeId))
+    await this.kv.delete(makeKey('PLACES', teamId, placeId))
   }
 }

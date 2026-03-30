@@ -1,6 +1,7 @@
-module "domain" {
-  source      = "github.com/kyeotic/tf-deno-domain-aws"
-  zone_name   = var.zone_name
-  domain_name = var.domain_name
-  deno_acme   = var.deno_deploy_acme
+
+resource "cloudflare_workers_domain" "foodie" {
+  account_id = data.cloudflare_accounts.main.accounts[0].id
+  hostname   = var.domain_name
+  service    = var.worker_name
+  zone_id    = data.cloudflare_zone.kye_dev.id
 }

@@ -137,3 +137,6 @@ dist
 
 
 data-migration/
+.wrangler/
+kv-export.json
+thoughts/

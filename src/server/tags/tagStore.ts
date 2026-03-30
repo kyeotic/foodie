@@ -1,20 +1,18 @@
-import { put, listAllValues, makeSet } from '@kyeotic/server/kv'
-import { Tag } from './types.ts'
-
-const TAGS = makeSet('TAGS')
+import { makeKey, listAllValues, kvPut } from '../util/kv'
+import { Tag } from './types'
 
 export default class TagStore {
-  constructor(private readonly kv: Deno.Kv) {}
+  constructor(private readonly kv: KVNamespace) {}
 
   async getByTeam(teamId: string): Promise<Tag[]> {
-    return await listAllValues(this.kv, TAGS(teamId))
+    return await listAllValues<Tag>(this.kv, makeKey('TAGS', teamId) + ':')
   }
 
   async put(tag: Tag): Promise<Tag> {
-    return await put(this.kv, TAGS(tag.teamId, tag.id), tag)
+    return await kvPut(this.kv, makeKey('TAGS', tag.teamId, tag.id), tag)
   }
 
   async delete(teamId: string, tagId: string): Promise<void> {
-    await this.kv.delete(TAGS(teamId, tagId))
+    await this.kv.delete(makeKey('TAGS', teamId, tagId))
   }
 }

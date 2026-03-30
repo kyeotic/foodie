@@ -2,6 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+When working ALWAYS start by making a markdown plan in thoughts/
+
+- If a plan markdown already exists, or is provided by the user, work from the existing document instead of making a new one
+- As you work update the thought markdown with changes and progress
+- If you change the system or architecture documented in THIS DOCUMENT, UPDATE IT
+- NEVER read the .env file, it has credentials that should not be in the context
+
 ## Project Overview
 
 Foodie is a full-stack web application for managing restaurants/places with team collaboration. Built with SolidJS frontend, Deno backend with tRPC, and Deno KV database.

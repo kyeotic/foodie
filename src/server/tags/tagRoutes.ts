@@ -1,7 +1,7 @@
 import z from 'zod'
-import { router, authProcedure, requireIsInTeam } from '../trpc.ts'
-import { TagSchema } from './types.ts'
-import { TeamInput } from '../teams/types.ts'
+import { router, authProcedure, requireIsInTeam } from '../trpc'
+import { TagSchema } from './types'
+import { TeamInput } from '../teams/types'
 
 export const tagRouter = router({
   getForUser: authProcedure.query(async ({ ctx }) => {
