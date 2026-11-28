@@ -1,5 +1,6 @@
 #!/bin/bash
-set -ex
+# Don't add `set -x` here: it echoes commands, including secrets, to the terminal.
+set -euo pipefail
 
 _scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 _infra="${_scripts}"
